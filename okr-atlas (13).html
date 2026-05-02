@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKR Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6F0F0;--bg2:#D8E9E9;--surf:#F2FAFA;--surf2:#fff;--ink:#092A2B;--ink2:#1A4445;--muted:#3C6B6C;--sub:#6A9899;--bdr:#B2D0D1;--bdrs:#C5DEDE;--acc:#0B4F50;--acch:#0D6869;--ora:#F68F3D;--orad:#D4741E;--dng:#C0392B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Geist",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;}
+.df{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;}
+.mn{font-family:"Geist Mono",monospace;font-feature-settings:"tnum" 1;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font-family:inherit;color:var(--ink);font-size:14px;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)!important;box-shadow:0 0 0 3px rgba(11,79,80,.15);}
+::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-thumb{background:rgba(11,79,80,.18);border-radius:4px;}
+/* layout */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(230,240,240,.88);border-bottom:1px solid rgba(178,208,209,.8);}
+.hi{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.bmark{width:36px;height:36px;border-radius:6px;background:var(--acc);color:var(--surf);display:flex;align-items:center;justify-content:center;}
+.bt{font-size:19px;font-weight:600;line-height:1;}
+.bs{font-size:12px;color:var(--muted);margin-top:2px;}
+main{max-width:1100px;margin:0 auto;padding:32px 24px;}
+.ft{text-align:center;margin-top:56px;font-size:12px;color:var(--sub);}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;transition:all .15s;}
+.bp{background:var(--acc);color:var(--surf);}
+.bp:hover{background:var(--acch);box-shadow:0 4px 14px -4px rgba(11,79,80,.45);}
+.bg{color:var(--muted);}
+.bg:hover{color:var(--ink);background:rgba(11,79,80,.07);}
+.bsc{border:1px solid var(--bdr);color:var(--muted);}
+.bsc:hover{border-color:var(--ink);color:var(--ink);}
+.bdng{background:var(--dng);color:#fff;}
+.bdng:hover{background:#7a262a;}
+.bsm{padding:6px 12px;font-size:13px;}
+.ib{padding:6px;border-radius:6px;color:var(--muted);transition:all .15s;}
+.ib:hover{background:rgba(11,79,80,.09);color:var(--acc);}
+.ib.d{color:var(--dng);}
+.ib.d:hover{background:rgba(192,57,43,.12);color:#922B21;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0B4F50;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 4px 16px rgba(11,79,80,.35);animation:toastIn .25s ease,toastOut .3s ease 2.7s forwards;pointer-events:none;white-space:nowrap;}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(10px)}}
+.abadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:999px;background:var(--dng);color:#fff;font-size:11px;font-weight:700;padding:0 4px;margin-left:4px;}
+.apanel{background:rgba(246,143,61,.07);border:1px solid rgba(246,143,61,.3);border-radius:10px;padding:16px;margin-bottom:20px;}
+.aprec{background:var(--surf);border:1px solid var(--bdrs);border-radius:8px;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.aprec+.aprec{margin-top:8px;}
+.fzone{border:2px dashed var(--bdr);border-radius:8px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;color:var(--muted);font-size:13px;user-select:none;}
+.fzone:hover,.fzone.drag{border-color:var(--acc);background:rgba(11,79,80,.04);color:var(--acc);}
+.fl-chip{display:inline-flex;align-items:center;gap:5px;margin:4px 4px 0 0;padding:3px 8px;border-radius:4px;background:rgba(11,79,80,.08);font-size:12px;color:var(--ink2);}
+.fl-chip.err{background:rgba(192,57,43,.10);color:var(--dng);}
+.attlist{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.att-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;background:rgba(11,79,80,.07);font-size:12px;color:var(--acc);text-decoration:none;transition:background .15s;max-width:220px;}
+.att-chip:hover{background:rgba(11,79,80,.14);}
+.att-chip span{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;display:inline-block;vertical-align:middle;}
+.att-del{padding:0 3px;border-radius:3px;color:var(--sub);font-size:13px;line-height:1;margin-left:2px;transition:all .15s;}
+.att-del:hover{background:rgba(192,57,43,.12);color:var(--dng);}
+.bulk-kr{background:var(--surf);border:1px solid var(--bdrs);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+.bulk-kr-head{padding:12px 14px;display:flex;align-items:center;gap:10px;background:rgba(11,79,80,.04);border-bottom:1px solid var(--bdrs);}
+.bulk-kr-body{padding:14px;}
+.bulk-init{background:rgba(246,143,61,.04);border:1px solid rgba(246,143,61,.18);border-radius:7px;padding:12px;margin-top:10px;position:relative;}
+.bulk-init+.bulk-init{margin-top:8px;}
+.bulk-remove{position:absolute;top:8px;right:8px;padding:3px 6px;border-radius:4px;font-size:12px;color:var(--dng);background:rgba(192,57,43,.08);border:none;cursor:pointer;line-height:1;}
+.bulk-remove:hover{background:rgba(192,57,43,.16);}
+.bulk-add-row{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px dashed var(--bdr);border-radius:6px;cursor:pointer;font-size:13px;color:var(--muted);transition:all .15s;background:none;width:100%;}
+.bulk-add-row:hover{border-color:var(--ora);color:var(--orad);}
+.bulk-add-kr{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:2px dashed rgba(11,79,80,.25);border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--acc);transition:all .15s;background:none;width:100%;}
+.bulk-add-kr:hover{border-color:var(--acc);background:rgba(11,79,80,.04);}
+.bulk-kr-num{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.bulk-init-num{width:18px;height:18px;border-radius:50%;background:var(--ora);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.imp-zone{border:2px dashed var(--bdr);border-radius:10px;padding:32px 20px;text-align:center;cursor:pointer;transition:all .2s;color:var(--muted);}
+.imp-zone:hover,.imp-zone.drag{border-color:var(--acc);background:rgba(11,79,80,.04);color:var(--acc);}
+.imp-log{background:#f8fcfc;border:1px solid var(--bdrs);border-radius:8px;padding:12px 14px;max-height:220px;overflow-y:auto;font-size:12px;font-family:"Geist Mono",monospace;line-height:1.7;}
+.imp-row{display:flex;align-items:center;gap:8px;}
+.imp-ok{color:#0B4F50;} .imp-warn{color:#F68F3D;} .imp-err{color:#C0392B;}
+.schema-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px;}
+.schema-tbl th{background:rgba(11,79,80,.08);color:var(--acc);padding:5px 9px;text-align:left;font-weight:600;border:1px solid var(--bdrs);}
+.schema-tbl td{padding:5px 9px;border:1px solid var(--bdrs);color:var(--ink2);vertical-align:top;}
+.schema-tbl tr:nth-child(even) td{background:rgba(11,79,80,.025);}
+.pk{font-weight:700;color:#0B4F50;} .fk{color:#C47020;} .opt{color:var(--sub);}
+.badge-pk{display:inline-block;font-size:9px;font-weight:700;background:rgba(11,79,80,.12);color:#0B4F50;padding:0 4px;border-radius:3px;margin-left:3px;}
+.badge-fk{display:inline-block;font-size:9px;font-weight:700;background:rgba(246,143,61,.12);color:#C47020;padding:0 4px;border-radius:3px;margin-left:3px;}
+.acbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:500;transition:all .15s;white-space:nowrap;cursor:pointer;border:none;font-family:inherit;line-height:1.3;}
+.acbtn-up{background:var(--ora);color:#fff;}
+.acbtn-up:hover{background:var(--orad);box-shadow:0 3px 10px -3px rgba(246,143,61,.45);}
+.acbtn-ed{background:transparent;color:var(--muted);border:1px solid var(--bdr);}
+.acbtn-ed:hover{border-color:var(--acc);color:var(--acc);background:rgba(11,79,80,.05);}
+.acbtn-dl{background:rgba(192,57,43,.08);color:var(--dng);border:1px solid rgba(192,57,43,.22);}
+.acbtn-dl:hover{background:rgba(192,57,43,.16);border-color:var(--dng);}
+.action-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--bdrs);}
+.att-count{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(11,79,80,.10);color:var(--acc);font-weight:600;}
+/* cards */
+.card{background:var(--surf);border:1px solid var(--bdrs);border-radius:12px;box-shadow:0 1px 0 rgba(11,79,80,.05),0 4px 20px -10px rgba(11,79,80,.10);}
+.cp{padding:20px;}.cpl{padding:28px;}
+/* hero */
+.hero{position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;top:0;right:0;width:260px;height:260px;transform:translate(30%,-30%);border-radius:50%;opacity:.7;background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(11,79,80,.06) 6px 7px);pointer-events:none;}
+.hg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;position:relative;}
+@media(max-width:700px){.hg{grid-template-columns:1fr 1fr;}}
+.hl{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--sub);margin-bottom:8px;}
+.hn{font-size:56px;font-weight:600;line-height:1;}
+.hn small{font-size:20px;color:var(--sub);}
+.st{padding:14px;border-radius:8px;background:rgba(11,79,80,.05);border:1px solid var(--bdrs);}
+.sth{display:flex;align-items:center;gap:7px;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:4px;}
+.stn{font-size:26px;font-weight:600;}
+/* section */
+.sh{display:flex;align-items:center;justify-content:space-between;margin:26px 0 14px;}
+.stit{font-size:21px;font-weight:600;}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+/* dept card */
+.dc{cursor:pointer;transition:all .2s;}
+.dc:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(11,79,80,.05),0 12px 30px -12px rgba(11,79,80,.22);}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.dm{width:40px;height:40px;border-radius:8px;background:rgba(11,79,80,.12);color:var(--acc);display:flex;align-items:center;justify-content:center;}
+.dn{font-size:17px;font-weight:600;line-height:1.2;}
+.dme{font-size:12px;color:var(--sub);margin-top:2px;}
+.das{display:flex;gap:2px;opacity:0;transition:opacity .15s;}
+.dc:hover .das{opacity:1;}
+/* progress */
+.pb{width:100%;background:rgba(11,79,80,.10);border-radius:999px;overflow:hidden;}
+.pbf{border-radius:999px;transition:width .5s;}
+/* pill */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+/* role badge */
+.rbdg{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+/* period badge */
+.pbdg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;background:rgba(11,79,80,.09);color:var(--acc);white-space:nowrap;}
+/* user chip in header */
+.uchip{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;background:rgba(11,79,80,.10);font-size:13px;cursor:default;}
+.uav{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--surf);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+/* dept view */
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;font-size:14px;color:var(--muted);margin-bottom:16px;transition:all .15s;}
+.back:hover{background:rgba(11,79,80,.08);color:var(--acc);}
+/* obj row */
+.or{overflow:hidden;}
+.oh{display:flex;align-items:flex-start;gap:12px;padding:20px;}
+.tog{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px;transition:all .2s;border:2px solid rgba(11,79,80,.25);color:var(--acc);background:transparent;}
+.tog:hover{background:rgba(11,79,80,.10);border-color:var(--acc);}
+.tog.open{background:var(--acc);color:#fff;border-color:var(--acc);}
+.tog-sm{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s;border:2px solid rgba(11,79,80,.20);color:var(--acc);background:transparent;}
+.tog-sm:hover{background:rgba(11,79,80,.10);border-color:var(--acc);}
+.tog-sm.open{background:var(--acc);color:#fff;border-color:var(--acc);}
+.tag{display:inline-block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;padding:2px 6px;border-radius:4px;}
+.to{background:rgba(11,79,80,.12);color:var(--acc);}
+.tk{background:rgba(246,143,61,.16);color:#C47020;}
+.ot{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:4px;}
+.odesc{font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+.mr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12px;color:var(--muted);}
+.mi{display:inline-flex;align-items:center;gap:5px;}
+.miv{color:var(--ink2);}
+.rmk{margin-top:10px;padding:8px 12px;border-radius:4px;font-size:12px;line-height:1.5;background:rgba(11,79,80,.05);color:var(--ink2);}
+.rb{display:flex;align-items:flex-start;gap:10px;flex-shrink:0;}
+.ch{background:rgba(11,79,80,.035);border-top:1px solid var(--bdrs);padding:20px 20px 20px 48px;}
+.ch>*+*{margin-top:12px;}
+.el{font-size:14px;font-style:italic;color:var(--sub);}
+.al{width:100%;padding:8px;border-radius:6px;border:1px dashed var(--bdr);color:var(--muted);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;}
+.al:hover{border-color:var(--ora);color:var(--orad);}
+.kr{background:var(--surf);border:1px solid var(--bdrs);border-radius:8px;}
+.krh{display:flex;align-items:flex-start;gap:8px;padding:16px;}
+.krt{font-weight:600;font-size:15px;line-height:1.3;}
+.ich{background:rgba(11,79,80,.03);border-top:1px solid var(--bdrs);padding:12px 16px;}
+.ich>*+*{margin-top:4px;}
+.ir{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:6px;transition:background .15s;}
+.ir:hover{background:rgba(11,79,80,.06);}
+.ias{display:flex;gap:2px;}
+.bora{background:var(--ora);color:#fff;}
+.bora:hover{background:var(--orad);box-shadow:0 3px 10px -3px rgba(246,143,61,.5);}
+.ei{text-align:center;padding:44px 24px;border-radius:12px;background:var(--surf);border:1px dashed var(--bdr);color:var(--muted);}
+.alrt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;}
+/* locked target badge */
+.lck{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--sub);padding:2px 6px;border-radius:4px;background:rgba(11,79,80,.06);}
+/* modal */
+.mbg{position:fixed;inset:0;z-index:50;background:rgba(9,42,43,.45);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fi .15s ease-out;}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes si{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mw{width:100%;max-width:580px;background:var(--surf);border:1px solid var(--bdr);border-radius:12px;box-shadow:0 20px 60px -20px rgba(11,79,80,.35);overflow:hidden;animation:si .25s cubic-bezier(.2,.8,.2,1);}
+.mh{padding:16px 24px;border-bottom:1px solid var(--bdrs);display:flex;align-items:center;justify-content:space-between;}
+.ml{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--sub);}
+.mt{font-size:22px;font-weight:600;}
+.mb{padding:20px 24px;max-height:73vh;overflow-y:auto;}
+.mb>*+*{margin-top:14px;}
+.mf{padding:14px 24px;border-top:1px solid var(--bdrs);display:flex;align-items:center;justify-content:flex-end;gap:8px;}
+/* fields */
+.fl{display:block;}
+.fll{font-size:12px;font-weight:500;margin-bottom:6px;color:var(--ink2);display:flex;align-items:center;gap:4px;}
+.req{color:var(--dng);}
+.fi{width:100%;padding:9px 12px;border-radius:6px;background:var(--surf2);border:1px solid var(--bdr);}
+.fi:disabled{background:#e0eaea;color:var(--muted);cursor:not-allowed;}
+textarea.fi{resize:none;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.r3p{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px;}
+@media(max-width:480px){.r2,.r3,.r3p{grid-template-columns:1fr;}}
+.inote{font-size:12px;padding:10px 12px;border-radius:6px;background:rgba(11,79,80,.06);color:var(--muted);display:flex;gap:8px;line-height:1.5;}
+.wprev{font-size:12px;padding:8px 12px;border-radius:6px;background:rgba(11,79,80,.07);color:var(--acc);}
+/* user table */
+.utbl{width:100%;border-collapse:collapse;font-size:14px;}
+.utbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--sub);padding:8px 12px;border-bottom:2px solid var(--bdrs);}
+.utbl td{padding:10px 12px;border-bottom:1px solid var(--bdrs);vertical-align:middle;}
+.utbl tr:last-child td{border-bottom:none;}
+.utbl tr:hover td{background:rgba(11,79,80,.04);}
+/* login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.login-box{width:100%;max-width:400px;}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-lm{width:56px;height:56px;border-radius:12px;background:var(--acc);color:var(--surf);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;}
+.anim{animation:si .3s cubic-bezier(.2,.8,.2,1);}
+.hidden{display:none!important;}
+@media(max-width:540px){.hi{padding:12px 16px;}main{padding:24px 16px;}.oh{padding:16px;}.ch{padding:16px 16px 16px 32px;}}
+</style>
+</head>
+<body>
+<div id="login-page" class="login-wrap hidden"></div>
+<div id="app-shell" class="hidden">
+  <header>
+    <div class="hi">
+      <div class="brand" data-action="go-dash">
+        <div class="bmark" id="bmark"></div>
+        <div><div class="bt df">OKR Atlas</div><div class="bs">Continuous Improvement</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px" id="hdr-right"></div>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="mroot"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════
+   ICONS
+═══════════════════════════════════════════════ */
+const I={
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>',
+  cr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  cd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  bld:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18ZM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18m0-12 12 12"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
+  usr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>',
+  alrt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></svg>',
+  bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M19 12H5"/></svg>',
+  sp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4m-6-6 2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>',
+  clk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+  zap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
+  tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M14 3h7v7"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>',
+  xl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M10 11h-.5a2 2 0 0 0 0 4H10"/><path d="M14 11h2a2 2 0 0 1 0 4h-1.5"/><path d="M12.5 11v6"/></svg>',
+  bk2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+  dl2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 11 4 4 4-4"/><path d="M8 21H16"/><path d="M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeoff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+};
+const ic=(n,s='1em')=>`<span style="display:inline-flex;align-items:center;justify-content:center;font-size:${s};flex-shrink:0">${I[n]||''}</span>`;
+
+/* ═══════════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════════ */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MSHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CY=new Date().getFullYear();
+const YEARS=Array.from({length:9},(_,i)=>CY-1+i);
+
+const ROLES={
+  super_admin:{l:'Super Admin',bg:'rgba(11,79,80,.18)',fg:'#0B4F50'},
+  admin:      {l:'Admin',      bg:'rgba(11,79,80,.10)',fg:'#0D6869'},
+  dept_head:  {l:'Dept Head',  bg:'rgba(246,143,61,.18)',fg:'#C47020'},
+  dept_emp:   {l:'Employee',   bg:'rgba(106,152,153,.18)',fg:'#3C6B6C'},
+};
+
+const STS={
+  not_started:{l:'Not Started',dot:'#6A9899',bg:'rgba(106,152,153,.14)',fg:'#3C6B6C'},
+  on_track:   {l:'On Track',   dot:'#0B4F50',bg:'rgba(11,79,80,.14)',   fg:'#0B4F50'},
+  at_risk:    {l:'At Risk',    dot:'#F68F3D',bg:'rgba(246,143,61,.18)', fg:'#C47020'},
+  behind:     {l:'Behind',     dot:'#C0392B',bg:'rgba(192,57,43,.16)',  fg:'#922B21'},
+  completed:  {l:'Completed',  dot:'#0B4F50',bg:'rgba(11,79,80,.20)',   fg:'#0B4F50'},
+};
+
+/* ═══════════════════════════════════════════════
+   STORAGE
+═══════════════════════════════════════════════ */
+const OKR_KEY='okr-v2';
+const USR_KEY='okr-users-v1';
+const SES_KEY='okr-session-v1';
+
+const ls={
+  get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+};
+
+/* ═══════════════════════════════════════════════
+   DEFAULT USERS (first run)
+═══════════════════════════════════════════════ */
+function initUsers(){
+  let users=ls.get(USR_KEY);
+  if(!users||!users.length){
+    users=[
+      {id:'u1',name:'Super Admin',username:'superadmin',password:'Admin@1234',role:'super_admin',departmentId:null},
+    ];
+    ls.set(USR_KEY,users);
+  }
+  return users;
+}
+
+/* ═══════════════════════════════════════════════
+   APP STATE
+═══════════════════════════════════════════════ */
+const S={
+  data:{departments:[],objectives:[],keyResults:[],initiatives:[]},
+  users:[],
+  currentUser:null,
+  view:'dash',      // dash | dept | users
+  bulkKRs:[],        // for bulk-setup modal
+  selDept:null,
+  modal:null,
+  confirmDel:null,
+  expObjs:new Set(),
+  expKRs:new Set(),
+};
+
+/* ═══════════════════════════════════════════════
+   PERMISSIONS
+═══════════════════════════════════════════════ */
+function can(action,ctx){
+  const u=S.currentUser;
+  if(!u)return false;
+  const r=u.role;
+  if(r==='super_admin')return true;
+
+  const myDept=u.departmentId;
+
+  switch(action){
+    case'manage_users':    return false;
+    case'import_excel':    return r==='admin';
+    case'add_dept':        return r==='admin';
+    case'manage_depts':    return false; // super_admin catches it above
+    case'delete_dept':     return false; // super_admin catches it above
+    case'edit_dept':       return false; // super_admin catches it above
+    case'add_obj':         return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'edit_obj':        return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'delete_obj':      return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'add_kr':          return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'edit_kr':         return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'delete_kr':       return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'add_init':        return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId))||(r==='dept_emp'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'edit_init':       return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId))||(r==='dept_emp'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'delete_init':     return r==='admin'||(r==='dept_head'&&myDept&&myDept===(ctx&&ctx.departmentId))||(r==='dept_emp'&&myDept&&myDept===(ctx&&ctx.departmentId));
+    case'edit_target':     return false; // only super_admin (already returned true above)
+    case'export':          return r==='admin'||r==='dept_head';
+    default:               return false;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════ */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>{if(!d)return'—';try{return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return d;}};
+const dLeft=d=>{if(!d)return null;const ms=new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0);return Math.round(ms/86400000);};
+const pct=(c,t)=>{const tv=Number(t)||0,cv=Number(c)||0;return tv<=0?0:Math.max(0,Math.min(999,Math.round((cv/tv)*100)));};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const pclr=p=>p>=100?'#0B4F50':p>=70?'#0D6869':p>=40?'#F68F3D':p>0?'#C0392B':'#6A9899';
+
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+'MB':b>1024?Math.round(b/1024)+'KB':b+'B';
+
+const fmtPeriod=(f,t,y)=>{
+  if(!f&&!t&&!y)return null;
+  const fm=f?MSHORT[Number(f)-1]:'?';
+  const tm=t?MSHORT[Number(t)-1]:'?';
+  return(f&&t&&f==t)?`${fm} ${y||'?'}`:`${fm} → ${tm} ${y||'?'}`;
+};
+
+/* ═══════════════════════════════════════════════
+   AUTO STATUS
+═══════════════════════════════════════════════ */
+function autoStatus(p,targetDate,createdAt){
+  if(p>=100)return'completed';
+  if(p<=0)return'not_started';
+  if(!targetDate){return p>=70?'on_track':p>=35?'at_risk':'behind';}
+  const now=Date.now(),end=new Date(targetDate).getTime();
+  const start=createdAt?Number(createdAt):(end-90*86400000);
+  if(now>=end)return'behind';
+  const total=end-start;if(total<=0)return'behind';
+  const tPct=Math.max(0,Math.min(100,((now-start)/total)*100));
+  if(tPct<5)return'on_track';
+  if(p>=tPct*0.90)return'on_track';
+  if(p>=tPct*0.55)return'at_risk';
+  return'behind';
+}
+
+/* ═══════════════════════════════════════════════
+   PERIOD HELPERS
+═══════════════════════════════════════════════ */
+// Returns true if the item's period FROM month/year has been reached (or no period set)
+function periodStarted(item){
+  if(!item.periodFrom||!item.periodYear)return true;
+  const now=new Date();
+  const start=new Date(Number(item.periodYear),Number(item.periodFrom)-1,1);
+  return now>=start;
+}
+// An item counts in roll-ups if: period has started, OR user has manually entered a value
+function isActive(item){
+  return periodStarted(item)||Number(item.current||0)>0;
+}
+// Format the start month/year for display in badge
+function pendingLabel(item){
+  if(!item.periodFrom||!item.periodYear)return null;
+  return MSHORT[Number(item.periodFrom)-1]+' '+item.periodYear;
+}
+
+/* ═══════════════════════════════════════════════
+   COMPUTED
+═══════════════════════════════════════════════ */
+const objsFor =d=>S.data.objectives.filter(o=>o.departmentId===d);
+const krsFor  =o=>S.data.keyResults.filter(k=>k.objectiveId===o);
+const initsFor=k=>S.data.initiatives.filter(i=>i.keyResultId===k);
+const krPct   =kr=>pct(kr.current,kr.target);
+const initPct =i=>pct(i.current,i.target);
+// Roll-up: only count KRs whose period has started (or been manually updated)
+const objPct  =o=>{const ks=krsFor(o.id).filter(isActive);return ks.length?avg(ks.map(krPct)):0;};
+// Exclude objectives whose KRs all haven't started (propagates to org-wide)
+const objCountable=o=>{const ks=krsFor(o.id);return ks.length===0||ks.some(isActive);};
+const deptPct =d=>{const os=objsFor(d).filter(objCountable);return os.length?avg(os.map(objPct)):0;};
+// Status: items whose period hasn't started and have no updates are always "not_started"
+const krSts   =kr=>!isActive(kr)?'not_started':autoStatus(krPct(kr),kr.targetDate,kr.createdAt);
+const initSts =i=>!isActive(i)?'not_started':autoStatus(initPct(i),i.targetDate,i.createdAt);
+const objSts  =o=>autoStatus(objPct(o),null,o.createdAt);
+const deptSts =d=>{
+  const os=objsFor(d);if(!os.length)return'not_started';
+  const sv=os.map(objSts);
+  if(sv.every(s=>s==='completed'))return'completed';
+  if(sv.some(s=>s==='behind'))return'behind';
+  if(sv.some(s=>s==='at_risk'))return'at_risk';
+  if(sv.some(s=>s==='on_track'))return'on_track';
+  return'not_started';
+};
+
+// Get departmentId for a KR (follow chain)
+function deptOfKR(kr){
+  const obj=S.data.objectives.find(o=>o.id===kr.objectiveId);
+  return obj?obj.departmentId:null;
+}
+function deptOfInit(init){
+  const kr=S.data.keyResults.find(k=>k.id===init.keyResultId);
+  return kr?deptOfKR(kr):null;
+}
+
+/* ═══════════════════════════════════════════════
+   PERSIST
+═══════════════════════════════════════════════ */
+function persist(next){S.data=next;ls.set(OKR_KEY,next);render();}
+function persistApprovals(list){S.data.pendingApprovals=list;ls.set(OKR_KEY,S.data);render();}
+function setState(u){Object.assign(S,u);render();}
+
+function upsert(kind,payload,id){
+  const list=[...S.data[kind]];
+  if(id){const i=list.findIndex(x=>x.id===id);if(i>=0)list[i]=Object.assign({},list[i],payload,{updatedAt:Date.now()});}
+  else list.push(Object.assign({id:uid(),createdAt:Date.now()},payload));
+  persist(Object.assign({},S.data,{[kind]:list}));
+}
+
+function del(kind,id){
+  let n=Object.assign({},S.data,{[kind]:S.data[kind].filter(x=>x.id!==id)});
+  if(kind==='departments'){
+    const oids=S.data.objectives.filter(o=>o.departmentId===id).map(o=>o.id);
+    const kids=S.data.keyResults.filter(k=>oids.includes(k.objectiveId)).map(k=>k.id);
+    n.objectives=n.objectives.filter(o=>o.departmentId!==id);
+    n.keyResults=n.keyResults.filter(k=>!oids.includes(k.objectiveId));
+    n.initiatives=n.initiatives.filter(i=>!kids.includes(i.keyResultId));
+  }else if(kind==='objectives'){
+    const kids=S.data.keyResults.filter(k=>k.objectiveId===id).map(k=>k.id);
+    n.keyResults=n.keyResults.filter(k=>k.objectiveId!==id);
+    n.initiatives=n.initiatives.filter(i=>!kids.includes(i.keyResultId));
+  }else if(kind==='keyResults'){
+    n.initiatives=n.initiatives.filter(i=>i.keyResultId!==id);
+  }
+  S.confirmDel=null;persist(n);
+}
+
+/* ═══════════════════════════════════════════════
+   APPROVAL WORKFLOW
+═══════════════════════════════════════════════ */
+function needsApproval(){
+  return S.currentUser&&S.currentUser.role==='dept_emp';
+}
+
+function requestApproval(action,kind,entity,payload,isDelete){
+  const deptId=kind==='keyResults'?deptOfKR(entity):kind==='initiatives'?deptOfInit(entity):entity.departmentId;
+  const rec={
+    id:uid(),action,kind,
+    entityId:entity.id,entityTitle:entity.title||entity.name,
+    departmentId:deptId,
+    requestedBy:S.currentUser.id,requestedByName:S.currentUser.name,
+    requestedAt:Date.now(),payload:isDelete?null:payload,isDelete:!!isDelete,status:'pending'
+  };
+  const list=[...(S.data.pendingApprovals||[]),rec];
+  persistApprovals(list);
+  showToast('Request submitted — awaiting department head approval');
+}
+
+function approveRequest(id){
+  const rec=(S.data.pendingApprovals||[]).find(a=>a.id===id);
+  if(!rec)return;
+  if(rec.isDelete){
+    // apply deletion without going through approval check again
+    let n=Object.assign({},S.data,{[rec.kind]:S.data[rec.kind].filter(x=>x.id!==rec.entityId)});
+    if(rec.kind==='keyResults') n.initiatives=n.initiatives.filter(i=>i.keyResultId!==rec.entityId);
+    n.pendingApprovals=(n.pendingApprovals||[]).filter(a=>a.id!==id);
+    persist(n);
+  }else{
+    const list=[...S.data[rec.kind]];
+    const i=list.findIndex(x=>x.id===rec.entityId);
+    if(i>=0)list[i]=Object.assign({},list[i],rec.payload,{updatedAt:Date.now()});
+    const approvals=(S.data.pendingApprovals||[]).filter(a=>a.id!==id);
+    persist(Object.assign({},S.data,{[rec.kind]:list,pendingApprovals:approvals}));
+  }
+  showToast('Change approved and applied');
+}
+
+function rejectRequest(id){
+  const list=(S.data.pendingApprovals||[]).filter(a=>a.id!==id);
+  persistApprovals(list);
+  showToast('Request rejected');
+}
+
+function showToast(msg){
+  const t=document.createElement('div');
+  t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3100);
+}
+
+async function readFilesAsync(fileList){
+  const out=[];const MAX=5*1024*1024;
+  for(const file of Array.from(fileList)){
+    if(file.size>MAX){showToast('"'+file.name+'" exceeds 5 MB — skipped');continue;}
+    try{
+      const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=e=>res(e.target.result);r.onerror=rej;r.readAsDataURL(file);});
+      out.push({id:uid(),name:file.name,type:file.type,size:file.size,data,uploadedAt:Date.now(),uploadedBy:S.currentUser.name});
+    }catch(e){showToast('Could not read "'+file.name+'"');}
+  }
+  return out;
+}
+
+function timeAgo(ts){
+  const d=Date.now()-ts,m=Math.floor(d/60000);
+  if(m<1)return'just now';if(m<60)return m+'m ago';
+  const hr=Math.floor(m/60);if(hr<24)return hr+'h ago';
+  return Math.floor(hr/24)+'d ago';
+}
+
+function pendingForDept(deptId){
+  return(S.data.pendingApprovals||[]).filter(a=>a.status==='pending'&&(a.departmentId===deptId||S.currentUser.role==='super_admin'||S.currentUser.role==='admin'));
+}
+
+/* ═══════════════════════════════════════════════
+   WEEKLY BACKUP SYSTEM
+═══════════════════════════════════════════════ */
+function isoWeekKey(){
+  const d=new Date();
+  const thu=new Date(d);thu.setDate(d.getDate()+(4-d.getDay()+7)%7);
+  const y=thu.getFullYear();
+  const jan4=new Date(y,0,4);
+  const w=1+Math.round(((thu-jan4)/86400000-3+(jan4.getDay()+6)%7)/7);
+  return y+'-W'+String(w).padStart(2,'0');
+}
+
+function checkWeeklyBackup(){
+  const now=new Date();
+  const isThurs=now.getDay()===4;
+  const isPast1pm=now.getHours()>=13;
+  if(isThurs&&isPast1pm){
+    const wk=isoWeekKey();
+    const done=ls.get('okr-backup-week');
+    if(done!==wk){
+      const snap={
+        data:JSON.parse(JSON.stringify(S.data)),
+        week:wk,
+        date:now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})
+      };
+      ls.set('okr-weekly-backup',snap);
+      ls.set('okr-backup-week',wk);
+      render();// show banner
+    }
+  }
+  setTimeout(checkWeeklyBackup,60000);// check every minute
+}
+
+function downloadBackup(){
+  const snap=ls.get('okr-weekly-backup');
+  if(!snap)return;
+  const blob=new Blob([JSON.stringify(snap.data,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=u;a.download='okr-backup-'+snap.week+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  showToast('Backup downloaded: okr-backup-'+snap.week+'.json');
+}
+
+function dismissBackup(){
+  const snap=ls.get('okr-weekly-backup');
+  if(snap)ls.set('okr-backup-dismissed',snap.week);
+  render();
+}
+
+function renderBackupBanner(){
+  const snap=ls.get('okr-weekly-backup');
+  if(!snap)return'';
+  const dismissed=ls.get('okr-backup-dismissed');
+  if(dismissed===snap.week)return'';
+  return`<div class="bkbanner">
+    ${ic('bk2','16px')}
+    <div style="flex:1"><strong>Weekly backup ready</strong> — ${esc(snap.date)}</div>
+    <button class="btn bp bsm" data-action="download-backup">${ic('bk2','13px')}Download</button>
+    <button class="ib" data-action="dismiss-backup" title="Dismiss">${ic('x','14px')}</button>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   EXCEL EXPORT
+═══════════════════════════════════════════════ */
+function loadXLSX(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=()=>res(window.XLSX);
+    s.onerror=()=>rej(new Error('Could not load Excel library. Check your internet connection.'));
+    document.head.appendChild(s);
+  });
+}
+
+function buildExcelData(deptId){
+  const depts=deptId?S.data.departments.filter(d=>d.id===deptId):S.data.departments;
+  const statusLabel=sv=>({not_started:'Not Started',on_track:'On Track',at_risk:'At Risk',behind:'Behind',completed:'Completed'}[sv]||sv);
+
+  // SUMMARY sheet
+  const sumRows=[['Department','Objectives','Key Results','Initiatives','Active KRs','Progress %']];
+  depts.forEach(d=>{
+    const os=objsFor(d.id);
+    const ks=os.flatMap(o=>krsFor(o.id));
+    const ins=ks.flatMap(k=>initsFor(k.id));
+    sumRows.push([d.name,os.length,ks.length,ins.length,ks.filter(isActive).length,deptPct(d.id)+'%']);
+  });
+
+  // OBJECTIVES sheet
+  const objRows=[['Department','Objective','Description','Owner','Period','Status','Progress %','Remarks']];
+  depts.forEach(d=>{
+    objsFor(d.id).forEach(o=>{
+      const per=fmtPeriod(o.periodFrom,o.periodTo,o.periodYear)||'';
+      objRows.push([d.name,o.title,o.description||'',o.owner||'',per,statusLabel(objSts(o)),objPct(o)+'%',o.remarks||'']);
+    });
+  });
+
+  // KEY RESULTS sheet
+  const krRows=[['Department','Objective','Key Result','Owner','Period','Target','Actual','Unit','Progress %','Status','Target Date','Remarks','Attachments']];
+  depts.forEach(d=>{
+    objsFor(d.id).forEach(o=>{
+      krsFor(o.id).forEach(kr=>{
+        const per=fmtPeriod(kr.periodFrom,kr.periodTo,kr.periodYear)||'';
+        krRows.push([d.name,o.title,kr.title,kr.owner||'',per,kr.target??0,kr.current??0,kr.unit||'',krPct(kr)+'%',statusLabel(krSts(kr)),kr.targetDate||'',kr.remarks||'',(kr.attachments||[]).length]);
+      });
+    });
+  });
+
+  // INITIATIVES sheet
+  const initRows=[['Department','Objective','Key Result','Initiative','Owner','Period','Target','Actual','Unit','Progress %','Status','Target Date','Remarks','Attachments']];
+  depts.forEach(d=>{
+    objsFor(d.id).forEach(o=>{
+      krsFor(o.id).forEach(kr=>{
+        initsFor(kr.id).forEach(init=>{
+          const per=fmtPeriod(init.periodFrom,init.periodTo,init.periodYear)||'';
+          initRows.push([d.name,o.title,kr.title,init.title,init.owner||'',per,init.target??0,init.current??0,init.unit||'',initPct(init)+'%',statusLabel(initSts(init)),init.targetDate||'',init.remarks||'',(init.attachments||[]).length]);
+        });
+      });
+    });
+  });
+
+  return{sumRows,objRows,krRows,initRows};
+}
+
+async function exportExcel(deptId){
+  showToast('Preparing Excel…');
+  let XL;
+  try{XL=await loadXLSX();}
+  catch(e){showToast(e.message);return;}
+  const{sumRows,objRows,krRows,initRows}=buildExcelData(deptId);
+  const wb=XL.utils.book_new();
+  const styleSheet=(rows)=>{const ws=XL.utils.aoa_to_sheet(rows);return ws;};
+  XL.utils.book_append_sheet(wb,styleSheet(sumRows),'Summary');
+  XL.utils.book_append_sheet(wb,styleSheet(objRows),'Objectives');
+  XL.utils.book_append_sheet(wb,styleSheet(krRows),'Key Results');
+  XL.utils.book_append_sheet(wb,styleSheet(initRows),'Initiatives');
+  const deptName=deptId?S.data.departments.find(d=>d.id===deptId)?.name:'Overall';
+  XL.writeFile(wb,'okr-'+deptName.replace(/\s+/g,'-').toLowerCase()+'-'+today()+'.xlsx');
+  showToast('Excel exported successfully');
+}
+
+/* ═══════════════════════════════════════════════
+   PDF EXPORT
+═══════════════════════════════════════════════ */
+function svgDonut(p,size){
+  size=size||80;const r=size*.38,c=size/2,circ=2*Math.PI*r;
+  const filled=circ*(Math.min(100,p||0)/100);
+  const clr=p>=100?'#0B4F50':p>=70?'#0D6869':p>=40?'#F68F3D':p>0?'#C0392B':'#B2D0D1';
+  return'<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    +'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="#E0EEEE" stroke-width="'+(size*.16)+'"/>'
+    +'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+clr+'" stroke-width="'+(size*.16)+'"'
+    +' stroke-dasharray="'+filled+' '+circ+'" stroke-linecap="round"'
+    +' transform="rotate(-90 '+c+' '+c+')"/>'
+    +'<text x="'+c+'" y="'+c+'" text-anchor="middle" dominant-baseline="central"'
+    +' font-size="'+(size*.22)+'" font-weight="700" fill="'+clr+'" font-family="Arial,sans-serif">'+p+'%</text>'
+    +'</svg>';
+}
+
+function svgBar(p,w,h){
+  w=w||180;h=h||7;
+  const clr=p>=100?'#0B4F50':p>=70?'#0D6869':p>=40?'#F68F3D':p>0?'#C0392B':'#B2D0D1';
+  const fw=Math.round(Math.min(100,p||0)/100*w);
+  return'<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'
+    +'<rect width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="#E0EEEE"/>'
+    +(fw>0?'<rect width="'+fw+'" height="'+h+'" rx="'+(h/2)+'" fill="'+clr+'"/>':'')
+    +'</svg>';
+}
+
+function buildPDFHTML(deptId){
+  const depts=deptId?S.data.departments.filter(d=>d.id===deptId):S.data.departments;
+  const overall=depts.length?avg(depts.map(d=>deptPct(d.id))):0;
+  const stsLabel=sv=>({not_started:'Not Started',on_track:'On Track',at_risk:'At Risk',behind:'Behind',completed:'Completed'}[sv]||sv);
+  const stsColor=sv=>({not_started:'#6A9899',on_track:'#0B4F50',at_risk:'#F68F3D',behind:'#C0392B',completed:'#0B4F50'}[sv]||'#6A9899');
+
+  // Count statuses for chart
+  const allKRs=depts.flatMap(d=>objsFor(d.id).flatMap(o=>krsFor(o.id)));
+  const stsCounts={not_started:0,on_track:0,at_risk:0,behind:0,completed:0};
+  allKRs.forEach(k=>stsCounts[krSts(k)]=(stsCounts[krSts(k)]||0)+1);
+  const totalKRs=allKRs.length||1;
+
+  const statusBar=Object.entries(stsCounts).filter(([,v])=>v>0).map(([k,v])=>
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">'
+    +'<div style="width:'+Math.round(v/totalKRs*180)+'px;height:10px;border-radius:5px;background:'+stsColor(k)+'"></div>'
+    +'<span style="font-size:10px;color:#555">'+stsLabel(k)+' ('+v+')</span></div>'
+  ).join('');
+
+  let deptHTML=depts.map((d,di)=>{
+    const dp=deptPct(d.id);
+    const dos=objsFor(d.id);
+    const dkrs=dos.flatMap(o=>krsFor(o.id));
+    const dins=dkrs.flatMap(k=>initsFor(k.id));
+
+    const objsHTML=dos.map(o=>{
+      const op=objPct(o);
+      const oks=krsFor(o.id);
+      const krsHTML=oks.map(kr=>{
+        const kp=krPct(kr);
+        const sv=krSts(kr);
+        const ins=initsFor(kr.id);
+        const initsHTML=ins.map(init=>{
+          const ip=initPct(init);
+          const isv=initSts(init);
+          const iper=fmtPeriod(init.periodFrom,init.periodTo,init.periodYear);
+          return'<tr style="border-bottom:1px solid #f0f0f0">'
+            +'<td style="padding:5px 8px;font-size:9.5pt;color:#555">⚡ '+init.title+'</td>'
+            +'<td style="padding:5px 8px;text-align:center"><span style="font-size:9pt;color:'+stsColor(isv)+'">●</span> <span style="font-size:8.5pt">'+stsLabel(isv)+'</span></td>'
+            +'<td style="padding:5px 8px;font-size:9pt;font-family:monospace;text-align:center">'+( init.current??0)+' / '+(init.target??0)+(init.unit?' '+init.unit:'')+' <span style="color:'+stsColor(isv)+';font-weight:700">'+ip+'%</span></td>'
+            +(iper?'<td style="padding:5px 8px;font-size:8.5pt;color:#777">'+iper+'</td>':'<td></td>')
+            +'<td style="padding:5px 8px;font-size:8.5pt;color:#777">'+(init.owner||'')+'</td>'
+            +'</tr>'
+            +(init.remarks?'<tr><td colspan="5" style="padding:2px 8px 6px 24px;font-size:8.5pt;color:#888;font-style:italic">'+init.remarks+'</td></tr>':'');
+        }).join('');
+
+        const krPer=fmtPeriod(kr.periodFrom,kr.periodTo,kr.periodYear);
+        return'<div style="margin:8px 0 8px 16px;padding:10px;border-left:3px solid '+(isActive(kr)?stsColor(krSts(kr)):'#ccc')+';background:#fafafa;border-radius:0 6px 6px 0">'
+          +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px">'
+          +'<div><span style="font-size:9pt;font-weight:600;background:rgba(246,143,61,.12);color:#C47020;padding:1px 5px;border-radius:3px;margin-right:6px">KR</span>'
+          +'<span style="font-size:10.5pt;font-weight:600">'+kr.title+'</span></div>'
+          +'<div style="text-align:right;flex-shrink:0">'
+          +'<span style="font-size:10pt;font-weight:700;color:'+stsColor(krSts(kr))+'">'+kp+'%</span><br>'
+          +svgBar(kp,120,6)+'</div></div>'
+          +'<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:8.5pt;color:#777;margin-bottom:6px">'
+          +'<span style="color:'+stsColor(krSts(kr))+';font-weight:600">● '+stsLabel(krSts(kr))+'</span>'
+          +'<span>Actual: <strong style="color:#333">'+( kr.current??0)+' / '+(kr.target??0)+(kr.unit?' '+kr.unit:'')+'</strong></span>'
+          +(kr.owner?'<span>Owner: '+kr.owner+'</span>':'')
+          +(krPer?'<span>Period: '+krPer+'</span>':'')
+          +(kr.targetDate?'<span>Due: '+fmtDate(kr.targetDate)+'</span>':'')
+          +((kr.attachments||[]).length?'<span>📎 '+(kr.attachments||[]).length+' file(s)</span>':'')
+          +'</div>'
+          +(kr.remarks?'<div style="font-size:8.5pt;color:#888;font-style:italic;margin-bottom:6px">'+kr.remarks+'</div>':'')
+          +(ins.length?'<table style="width:100%;border-collapse:collapse;margin-top:4px"><thead><tr style="background:#f0f8f8"><th style="padding:4px 8px;font-size:8pt;text-align:left;font-weight:600;color:#0B4F50">Initiative</th><th style="padding:4px 8px;font-size:8pt">Status</th><th style="padding:4px 8px;font-size:8pt">Progress</th><th style="padding:4px 8px;font-size:8pt">Period</th><th style="padding:4px 8px;font-size:8pt">Owner</th></tr></thead><tbody>'+initsHTML+'</tbody></table>':'')
+          +'</div>';
+      }).join('');
+
+      const oper=fmtPeriod(o.periodFrom,o.periodTo,o.periodYear);
+      return'<div style="margin-bottom:16px;border:1px solid #e0e8e8;border-radius:8px;overflow:hidden">'
+        +'<div style="background:#f2fafa;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">'
+        +'<div><span style="font-size:9pt;font-weight:700;background:rgba(11,79,80,.12);color:#0B4F50;padding:2px 6px;border-radius:3px;margin-right:8px">OBJ</span>'
+        +'<span style="font-size:12pt;font-weight:700">'+o.title+'</span>'
+        +(o.description?'<div style="font-size:9pt;color:#555;margin-top:4px">'+o.description+'</div>':'')+'</div>'
+        +'<div style="text-align:right;flex-shrink:0">'
+        +'<div style="font-size:16pt;font-weight:700;color:'+stsColor(objSts(o))+'">'+op+'%</div>'
+        +svgBar(op,120,7)+'</div></div>'
+        +'<div style="padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px;font-size:8.5pt;color:#777;border-bottom:1px solid #e8f0f0">'
+        +'<span style="color:'+stsColor(objSts(o))+';font-weight:600">● '+stsLabel(objSts(o))+'</span>'
+        +(o.owner?'<span>Owner: '+o.owner+'</span>':'')
+        +(oper?'<span>Period: '+oper+'</span>':'')
+        +(o.remarks?'<span>Remarks: <em>'+o.remarks+'</em></span>':'')
+        +'</div>'
+        +'<div style="padding:10px 14px">'+krsHTML+'</div>'
+        +'</div>';
+    }).join('');
+
+    return(di>0?'<div style="page-break-before:always"></div>':'')
+      +'<div style="margin-bottom:28px">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #0B4F50">'
+      +'<div><h2 style="font-size:18pt;font-weight:700;color:#0B4F50;margin:0">'+d.name+'</h2>'
+      +'<span style="font-size:9pt;color:#6A9899">'+dos.length+' objectives · '+dkrs.length+' key results · '+dins.length+' initiatives</span></div>'
+      +'<div style="display:flex;align-items:center;gap:12px">'+svgDonut(dp,70)+'</div>'
+      +'</div>'
+      +objsHTML
+      +'</div>';
+  }).join('');
+
+  const reportTitle=deptId?S.data.departments.find(d=>d.id===deptId)?.name+' OKR Report':'Organization OKR Report';
+  const now=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  return'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+    +'<title>'+reportTitle+'</title>'
+    +'<style>'
+    +'*{box-sizing:border-box;margin:0;padding:0}'
+    +'body{font-family:Arial,Helvetica,sans-serif;color:#1A1714;background:#fff;padding:32px;font-size:11pt;line-height:1.5}'
+    +'h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.02em}'
+    +'@media print{body{padding:0}@page{margin:18mm 16mm}}'
+    +'</style></head><body>'
+    // Cover
+    +'<div style="text-align:center;padding:32px 0 40px">'
+    +'<div style="font-size:11pt;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:#6A9899;margin-bottom:8px">OKR Atlas</div>'
+    +'<h1 style="font-size:26pt;font-weight:700;color:#0B4F50;margin-bottom:6px">'+reportTitle+'</h1>'
+    +'<div style="font-size:10pt;color:#888;margin-bottom:32px">Generated: '+now+'</div>'
+    +'<div style="display:inline-flex;align-items:center;gap:32px;padding:24px 40px;border:1px solid #C5DEDE;border-radius:12px;background:#F2FAFA">'
+    +'<div>'+svgDonut(overall,100)+'<div style="font-size:9pt;color:#6A9899;margin-top:6px;text-align:center">Overall</div></div>'
+    +'<div style="text-align:left">'
+    +'<div style="font-size:9pt;color:#6A9899;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">KR Status Distribution</div>'
+    +statusBar
+    +'<div style="margin-top:10px;font-size:9pt;color:#6A9899">'+depts.length+' depts · '+allKRs.length+' key results</div>'
+    +'</div></div></div>'
+    +'<div style="page-break-before:always"></div>'
+    +deptHTML
+    +'</body></html>';
+}
+
+async function exportPDF(deptId){
+  showToast('Preparing PDF — a print dialog will open…');
+  setTimeout(()=>{
+    const html=buildPDFHTML(deptId);
+    const win=window.open('','_blank','width=900,height=700');
+    if(!win){showToast('Pop-up blocked — please allow pop-ups and try again');return;}
+    win.document.write(html);
+    win.document.close();
+    win.onload=()=>{
+      win.focus();
+      setTimeout(()=>{win.print();},300);
+    };
+  },100);
+}
+
+/* ═══════════════════════════════════════════════
+   EXCEL IMPORT — FLAT SINGLE-SHEET FORMAT
+   One row = one initiative (or KR, objective, dept)
+   Parent columns repeat / carry-forward per child.
+═══════════════════════════════════════════════ */
+
+// ── Flat sheet columns (32 total) ────────────────────────────────────────────
+// dept_id | dept_name
+// obj_id  | obj_title | obj_description | obj_owner | obj_period_from | obj_period_to | obj_period_year | obj_remarks
+// kr_id   | kr_title  | kr_target | kr_current | kr_unit | kr_owner | kr_period_from | kr_period_to | kr_period_year | kr_target_date | kr_remarks
+// init_id | init_title| init_target | init_current | init_unit | init_owner | init_period_from | init_period_to | init_period_year | init_target_date | init_remarks
+//
+// RULES:
+//  • Each row can represent a department, objective, KR, or initiative (or the full chain)
+//  • Empty parent columns inherit the LAST non-empty value above (carry-forward)
+//  • Leave *_id blank → CREATE new record
+//  • Fill *_id with existing id → UPDATE that record
+//  • Deduplication within the same import run: dept by name, obj/kr/init by id or title+parent
+// ─────────────────────────────────────────────────────────────────────────────
+
+const FLAT_COLS = [
+  'dept_id','dept_name',
+  'obj_id','obj_title','obj_description','obj_owner','obj_period_from','obj_period_to','obj_period_year','obj_remarks',
+  'kr_id','kr_title','kr_target','kr_current','kr_unit','kr_owner','kr_period_from','kr_period_to','kr_period_year','kr_target_date','kr_remarks',
+  'init_id','init_title','init_target','init_current','init_unit','init_owner','init_period_from','init_period_to','init_period_year','init_target_date','init_remarks',
+];
+
+function renderImportModal(){
+  const colsHTML = [
+    {prefix:'DEPARTMENT',cols:[
+      {n:'dept_id',   desc:'Leave blank to create new. Paste existing ID to update.',badge:'PK'},
+      {n:'dept_name', desc:'Required. Department name.',badge:''},
+    ]},
+    {prefix:'OBJECTIVE',cols:[
+      {n:'obj_id',          desc:'Leave blank to create. Paste existing ID to update.',badge:'PK'},
+      {n:'obj_title',       desc:'Required if row has an objective.',badge:''},
+      {n:'obj_description', desc:'Optional.',badge:''},
+      {n:'obj_owner',       desc:'Optional.',badge:''},
+      {n:'obj_period_from', desc:'Optional — month 1–12.',badge:''},
+      {n:'obj_period_to',   desc:'Optional — month 1–12.',badge:''},
+      {n:'obj_period_year', desc:'Optional — e.g. 2026.',badge:''},
+      {n:'obj_remarks',     desc:'Optional.',badge:''},
+    ]},
+    {prefix:'KEY RESULT',cols:[
+      {n:'kr_id',          desc:'Leave blank to create. Paste existing ID to update.',badge:'PK'},
+      {n:'kr_title',       desc:'Required if row has a KR.',badge:''},
+      {n:'kr_target',      desc:'Required — numeric target value.',badge:''},
+      {n:'kr_current',     desc:'Current actual — numeric (default 0).',badge:''},
+      {n:'kr_unit',        desc:'Optional — e.g. %, hrs, units.',badge:''},
+      {n:'kr_owner',       desc:'Optional.',badge:''},
+      {n:'kr_period_from', desc:'Optional — month 1–12.',badge:''},
+      {n:'kr_period_to',   desc:'Optional — month 1–12.',badge:''},
+      {n:'kr_period_year', desc:'Optional — e.g. 2026.',badge:''},
+      {n:'kr_target_date', desc:'Optional — YYYY-MM-DD.',badge:''},
+      {n:'kr_remarks',     desc:'Optional.',badge:''},
+    ]},
+    {prefix:'INITIATIVE',cols:[
+      {n:'init_id',          desc:'Leave blank to create. Paste existing ID to update.',badge:'PK'},
+      {n:'init_title',       desc:'Required if row has an initiative.',badge:''},
+      {n:'init_target',      desc:'Required — numeric target value.',badge:''},
+      {n:'init_current',     desc:'Current actual — numeric (default 0).',badge:''},
+      {n:'init_unit',        desc:'Optional.',badge:''},
+      {n:'init_owner',       desc:'Optional.',badge:''},
+      {n:'init_period_from', desc:'Optional — month 1–12.',badge:''},
+      {n:'init_period_to',   desc:'Optional — month 1–12.',badge:''},
+      {n:'init_period_year', desc:'Optional — e.g. 2026.',badge:''},
+      {n:'init_target_date', desc:'Optional — YYYY-MM-DD.',badge:''},
+      {n:'init_remarks',     desc:'Optional.',badge:''},
+    ]},
+  ];
+
+  return`<div class="mbg">
+    <div class="mw" id="imp-modal" data-stop style="max-width:700px">
+      <div class="mh">
+        <div><div class="ml">Admin / Super Admin</div><div class="mt df">Bulk Import via Excel</div></div>
+        <button class="ib" data-action="close-modal">${ic('x')}</button>
+      </div>
+      <div class="mb" style="max-height:80vh">
+
+        <!-- Tabs -->
+        <div style="display:flex;gap:2px;background:rgba(11,79,80,.07);border-radius:8px;padding:3px;margin-bottom:16px" id="imp-tabs">
+          <button onclick="impTab('upload')" id="tab-upload" style="flex:1;padding:7px 0;border-radius:6px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:var(--acc);color:#fff;font-family:inherit">Upload File</button>
+          <button onclick="impTab('schema')" id="tab-schema" style="flex:1;padding:7px 0;border-radius:6px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:transparent;color:var(--muted);font-family:inherit">Column Guide</button>
+          <button onclick="impTab('tmpl')"   id="tab-tmpl"   style="flex:1;padding:7px 0;border-radius:6px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:transparent;color:var(--muted);font-family:inherit">Download Template</button>
+        </div>
+
+        <!-- Upload tab -->
+        <div id="imp-upload">
+          <div class="inote" style="margin-bottom:14px">${ic('info','14px')}<div>Upload a <strong>single-sheet</strong> Excel file. Each row represents one item — a department, objective, KR, or initiative. Parent columns carry forward automatically from the row above when left blank.</div></div>
+          <div class="imp-zone" id="imp-zone">
+            ${ic('upload','28px')}
+            <div style="margin-top:10px;font-weight:500">Click to browse or drag &amp; drop your Excel file</div>
+            <div style="font-size:12px;margin-top:4px">.xlsx · .xls — single sheet named <span class="mn">OKR_Data</span></div>
+          </div>
+          <input type="file" id="imp-file" accept=".xlsx,.xls" style="display:none">
+          <div id="imp-chosen" style="margin-top:10px;font-size:13px;color:var(--muted);display:none"></div>
+          <div id="imp-log-wrap" style="margin-top:14px;display:none">
+            <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px">Import log</div>
+            <div class="imp-log" id="imp-log"></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn bg" data-action="close-modal">Cancel</button>
+            <button class="btn bp" id="imp-run-btn" disabled style="opacity:.5">
+              ${ic('upload','14px')} Import Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Schema tab -->
+        <div id="imp-schema" style="display:none">
+          <div class="inote" style="margin-bottom:14px">${ic('info','14px')}<div>All data lives in <strong>one sheet named <span class="mn">OKR_Data</span></strong>. The sheet has 32 columns grouped into 4 sections. Each row fills in as much of the hierarchy as it defines — parent columns repeat for each child row.</div></div>
+
+          <!-- Example visual -->
+          <div style="overflow-x:auto;margin-bottom:16px">
+            <table class="schema-tbl" style="min-width:600px">
+              <thead>
+                <tr>
+                  <th style="background:rgba(11,79,80,.15)" colspan="2">DEPARTMENT</th>
+                  <th style="background:rgba(11,79,80,.10)" colspan="2">OBJECTIVE</th>
+                  <th style="background:rgba(246,143,61,.15)" colspan="4">KEY RESULT</th>
+                  <th style="background:rgba(246,143,61,.10)" colspan="4">INITIATIVE</th>
+                </tr>
+                <tr>
+                  <th>dept_id</th><th>dept_name</th>
+                  <th>obj_id</th><th>obj_title</th>
+                  <th>kr_id</th><th>kr_title</th><th>kr_target</th><th>kr_current</th>
+                  <th>init_id</th><th>init_title</th><th>init_target</th><th>init_current</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f0fafa"><td colspan="2" class="mn" style="color:#0B4F50">← dept columns</td><td class="mn" style="color:#888">blank</td><td style="color:#888;font-style:italic">blank</td><td class="mn" style="color:#888">blank</td><td style="color:#888;font-style:italic">blank</td><td style="color:#888">—</td><td style="color:#888">—</td><td colspan="4" style="color:#888;font-style:italic">blank (dept-only row)</td></tr>
+                <tr><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td colspan="2" style="color:#0B4F50">← obj columns</td><td class="mn" style="color:#888">blank</td><td style="color:#888;font-style:italic">blank</td><td style="color:#888">—</td><td style="color:#888">—</td><td colspan="4" style="color:#888;font-style:italic">blank (obj-only row)</td></tr>
+                <tr style="background:#f0fafa"><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td colspan="4" style="color:#C47020">← kr columns filled</td><td colspan="4" style="color:#888;font-style:italic">blank (KR-only row)</td></tr>
+                <tr><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td class="mn" style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td style="color:#888">↑ carry</td><td colspan="4" style="color:#C47020">← initiative columns filled</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${colsHTML.map(sec=>`
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--acc);margin-bottom:6px">${sec.prefix} columns</div>
+              <table class="schema-tbl">
+                <thead><tr><th style="width:160px">Column</th><th>Description</th></tr></thead>
+                <tbody>${sec.cols.map(c=>`<tr>
+                  <td class="mn">${c.n}${c.badge==='PK'?'<span class="badge-pk">PK</span>':''}</td>
+                  <td style="font-size:12px">${c.desc}</td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>`).join('')}
+        </div>
+
+        <!-- Template tab -->
+        <div id="imp-tmpl" style="display:none">
+          <div class="inote" style="margin-bottom:16px">${ic('info','14px')}<div>Downloads a single-sheet <strong>.xlsx</strong> with all your current data pre-loaded. Add new rows below existing ones, or edit values in place. The sheet is named <span class="mn">OKR_Data</span>.</div></div>
+          <button class="btn bp" style="width:100%;justify-content:center;padding:14px;font-size:14px" id="dl-tmpl-btn">
+            ${ic('xl','16px')} Download Template (.xlsx)
+          </button>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8;padding:14px;border:1px solid var(--bdrs);border-radius:8px">
+            <strong>Rules:</strong><br>
+            • Leave <span class="mn">*_id</span> blank on new rows — IDs are auto-generated on import.<br>
+            • Paste an existing ID to update that record instead of creating a new one.<br>
+            • Parent columns carry forward: if you leave <span class="mn">dept_name</span> blank, the row inherits the last filled value above it.<br>
+            • Do <strong>not</strong> rename the sheet tab (<span class="mn">OKR_Data</span>) or column headers.<br>
+            • Dates must be <span class="mn">YYYY-MM-DD</span> (e.g. <span class="mn">2026-06-30</span>).<br>
+            • <span class="mn">kr_target</span> and <span class="mn">init_target</span> are <strong>protected</strong> — only Super Admin can change them via import.<br>
+            • Rows where all columns are empty are skipped automatically.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>`;
+}
+
+function impTab(t){
+  ['upload','schema','tmpl'].forEach(id=>{
+    const el=document.getElementById('imp-'+id);
+    const btn=document.getElementById('tab-'+id);
+    if(!el||!btn)return;
+    const active=id===t;
+    el.style.display=active?'':'none';
+    btn.style.background=active?'var(--acc)':'transparent';
+    btn.style.color=active?'#fff':'var(--muted)';
+  });
+}
+window.impTab=impTab;
+
+/* ── Template download — flat sheet ──────────────────────────────────────── */
+async function downloadTemplate(){
+  showToast('Building template…');
+  let XL;try{XL=await loadXLSX();}catch(e){showToast(e.message);return;}
+  const wb=XL.utils.book_new();
+
+  // ── Column group colours ──────────────────────────────────────────────────
+  const GRP={
+    dept :{cols:['dept_id','dept_name'],                                             fill:'FF0B4F50',font:'FFFFFFFF'},
+    obj  :{cols:['obj_id','obj_title','obj_description','obj_owner','obj_period_from','obj_period_to','obj_period_year','obj_remarks'], fill:'FF1A7A7C',font:'FFFFFFFF'},
+    kr   :{cols:['kr_id','kr_title','kr_target','kr_current','kr_unit','kr_owner','kr_period_from','kr_period_to','kr_period_year','kr_target_date','kr_remarks'], fill:'FFF68F3D',font:'FF3D1A00'},
+    init :{cols:['init_id','init_title','init_target','init_current','init_unit','init_owner','init_period_from','init_period_to','init_period_year','init_target_date','init_remarks'], fill:'FFFFE5C8',font:'FF7A3A00'},
+  };
+  const COL_GRP={};
+  Object.entries(GRP).forEach(([g,{cols}])=>cols.forEach(c=>COL_GRP[c]=g));
+
+  // Header labels — human-readable, no prefix clutter
+  const LABELS={
+    dept_id:'Dept ID (leave blank to create)',dept_name:'Department Name ★',
+    obj_id:'Obj ID (leave blank to create)',obj_title:'Objective Title ★',obj_description:'Obj Description',
+    obj_owner:'Obj Owner',obj_period_from:'Obj From (month)',obj_period_to:'Obj To (month)',
+    obj_period_year:'Obj Year',obj_remarks:'Obj Remarks',
+    kr_id:'KR ID (leave blank to create)',kr_title:'Key Result Title ★',kr_target:'KR Target ★ (number)',
+    kr_current:'KR Current Actual',kr_unit:'KR Unit',kr_owner:'KR Owner',
+    kr_period_from:'KR From (month)',kr_period_to:'KR To (month)',kr_period_year:'KR Year',
+    kr_target_date:'KR Target Date (YYYY-MM-DD)',kr_remarks:'KR Remarks',
+    init_id:'Initiative ID (leave blank to create)',init_title:'Initiative Title ★',init_target:'Init Target ★ (number)',
+    init_current:'Init Current Actual',init_unit:'Init Unit',init_owner:'Init Owner',
+    init_period_from:'Init From (month)',init_period_to:'Init To (month)',init_period_year:'Init Year',
+    init_target_date:'Init Target Date (YYYY-MM-DD)',init_remarks:'Init Remarks',
+  };
+
+  // ── Row 1: group label banner ─────────────────────────────────────────────
+  const banner=FLAT_COLS.map(c=>{
+    const g=COL_GRP[c];
+    const first=GRP[g].cols[0]===c;
+    return first?{dept:'◀ DEPARTMENT ▶',obj:'◀ OBJECTIVE ▶',kr:'◀ KEY RESULT ▶',init:'◀ INITIATIVE ▶'}[g]:'';
+  });
+  // ── Row 2: column header (technical names for import) ────────────────────
+  const header=FLAT_COLS; // technical names used by parser
+  // ── Row 3: friendly labels ────────────────────────────────────────────────
+  const friendly=FLAT_COLS.map(c=>LABELS[c]||c);
+  // ── Row 4: instructions row ───────────────────────────────────────────────
+  const instruct=FLAT_COLS.map((c,i)=>{
+    if(i===0)return '↓ START DATA FROM ROW 5 — Rows 1-4 are headers, do not edit them';
+    return '';
+  });
+
+  // Build flat rows: one row per initiative; KR-only, obj-only, dept-only rows for items without children
+  const rows=[banner,header,friendly,instruct]; // rows 1-4 are header group
+
+  S.data.departments.forEach(dept=>{
+    const objs=objsFor(dept.id);
+    if(!objs.length){
+      // dept-only row
+      const r=Object.fromEntries(FLAT_COLS.map(c=>[c,'']));
+      r.dept_id=dept.id; r.dept_name=dept.name;
+      rows.push(FLAT_COLS.map(c=>r[c]));
+      return;
+    }
+    objs.forEach(obj=>{
+      const krs=krsFor(obj.id);
+      if(!krs.length){
+        const r=Object.fromEntries(FLAT_COLS.map(c=>[c,'']));
+        r.dept_id=dept.id; r.dept_name=dept.name;
+        r.obj_id=obj.id; r.obj_title=obj.title; r.obj_description=obj.description||'';
+        r.obj_owner=obj.owner||''; r.obj_period_from=obj.periodFrom||''; r.obj_period_to=obj.periodTo||'';
+        r.obj_period_year=obj.periodYear||''; r.obj_remarks=obj.remarks||'';
+        rows.push(FLAT_COLS.map(c=>r[c]));
+        return;
+      }
+      krs.forEach(kr=>{
+        const inits=initsFor(kr.id);
+        if(!inits.length){
+          const r=Object.fromEntries(FLAT_COLS.map(c=>[c,'']));
+          r.dept_id=dept.id; r.dept_name=dept.name;
+          r.obj_id=obj.id; r.obj_title=obj.title; r.obj_description=obj.description||'';
+          r.obj_owner=obj.owner||''; r.obj_period_from=obj.periodFrom||''; r.obj_period_to=obj.periodTo||'';
+          r.obj_period_year=obj.periodYear||''; r.obj_remarks=obj.remarks||'';
+          r.kr_id=kr.id; r.kr_title=kr.title; r.kr_target=kr.target??0; r.kr_current=kr.current??0;
+          r.kr_unit=kr.unit||''; r.kr_owner=kr.owner||''; r.kr_period_from=kr.periodFrom||'';
+          r.kr_period_to=kr.periodTo||''; r.kr_period_year=kr.periodYear||'';
+          r.kr_target_date=kr.targetDate||''; r.kr_remarks=kr.remarks||'';
+          rows.push(FLAT_COLS.map(c=>r[c]));
+          return;
+        }
+        inits.forEach(init=>{
+          const r=Object.fromEntries(FLAT_COLS.map(c=>[c,'']));
+          r.dept_id=dept.id; r.dept_name=dept.name;
+          r.obj_id=obj.id; r.obj_title=obj.title; r.obj_description=obj.description||'';
+          r.obj_owner=obj.owner||''; r.obj_period_from=obj.periodFrom||''; r.obj_period_to=obj.periodTo||'';
+          r.obj_period_year=obj.periodYear||''; r.obj_remarks=obj.remarks||'';
+          r.kr_id=kr.id; r.kr_title=kr.title; r.kr_target=kr.target??0; r.kr_current=kr.current??0;
+          r.kr_unit=kr.unit||''; r.kr_owner=kr.owner||''; r.kr_period_from=kr.periodFrom||'';
+          r.kr_period_to=kr.periodTo||''; r.kr_period_year=kr.periodYear||'';
+          r.kr_target_date=kr.targetDate||''; r.kr_remarks=kr.remarks||'';
+          r.init_id=init.id; r.init_title=init.title; r.init_target=init.target??0; r.init_current=init.current??0;
+          r.init_unit=init.unit||''; r.init_owner=init.owner||''; r.init_period_from=init.periodFrom||'';
+          r.init_period_to=init.periodTo||''; r.init_period_year=init.periodYear||'';
+          r.init_target_date=init.targetDate||''; r.init_remarks=init.remarks||'';
+          rows.push(FLAT_COLS.map(c=>r[c]));
+        });
+      });
+    });
+  });
+
+  // If no data yet — add one example row so user sees the columns
+  if(rows.length===1){
+    rows.push(FLAT_COLS.map(c=>{
+      if(c==='dept_name')return'Operations';
+      if(c==='obj_title')return'Reduce production downtime';
+      if(c==='kr_title')return'Cut unplanned downtime hours';
+      if(c==='kr_target')return 100;
+      if(c==='kr_current')return 0;
+      if(c==='kr_unit')return'hrs';
+      if(c==='init_title')return'Deploy predictive maintenance';
+      if(c==='init_target')return 1;
+      if(c==='init_current')return 0;
+      return'';
+    }));
+  }
+
+  const ws=XL.utils.aoa_to_sheet(rows);
+
+  // ── Column widths ─────────────────────────────────────────────────────────
+  ws['!cols']=FLAT_COLS.map(c=>{
+    if(c.endsWith('_id'))return{wch:28};
+    if(c==='dept_name'||c.endsWith('_title'))return{wch:36};
+    if(c.endsWith('_description')||c.endsWith('_remarks'))return{wch:32};
+    if(c.endsWith('_target')||c.endsWith('_current'))return{wch:16};
+    if(c.endsWith('_date'))return{wch:18};
+    return{wch:14};
+  });
+
+  // ── Freeze first 4 header rows ────────────────────────────────────────────
+  ws['!freeze']={xSplit:0,ySplit:4,topLeftCell:'A5',activeCell:'A5',sqref:'A5'};
+
+  // ── Cell styling (requires xlsx-style or pro; gracefully skip if unavailable) ──
+  try{
+    const colIdx=Object.fromEntries(FLAT_COLS.map((c,i)=>[c,i]));
+    FLAT_COLS.forEach((col,ci)=>{
+      const g=COL_GRP[col];
+      const {fill,font}=GRP[g];
+      // Row 1 banner: bold, large, group fill
+      const r1=XL.utils.encode_cell({r:0,c:ci});
+      ws[r1]=ws[r1]||{t:'s',v:''};
+      ws[r1].s={font:{bold:true,sz:11,color:{rgb:font}},fill:{fgColor:{rgb:fill}},alignment:{horizontal:'center',wrapText:false}};
+      // Row 2 technical headers: bold, group fill
+      const r2=XL.utils.encode_cell({r:1,c:ci});
+      ws[r2]=ws[r2]||{t:'s',v:''};
+      ws[r2].s={font:{bold:true,sz:9,color:{rgb:font}},fill:{fgColor:{rgb:fill}},alignment:{horizontal:'left',wrapText:false}};
+      // Row 3 friendly labels: italic, lighter fill
+      const r3=XL.utils.encode_cell({r:2,c:ci});
+      ws[r3]=ws[r3]||{t:'s',v:''};
+      ws[r3].s={font:{italic:true,sz:8,color:{rgb:'FF555555'}},fill:{fgColor:{rgb:'FFF5FAFF'}},alignment:{wrapText:false}};
+      // Row 4 instructions: gray
+      const r4=XL.utils.encode_cell({r:3,c:ci});
+      ws[r4]=ws[r4]||{t:'s',v:''};
+      ws[r4].s={font:{sz:8,color:{rgb:'FF999999'}},fill:{fgColor:{rgb:'FFFAFAFA'}}};
+    });
+    // Data rows: alternate row shading + group left borders
+    for(let ri=4;ri<rows.length;ri++){
+      FLAT_COLS.forEach((col,ci)=>{
+        const cellRef=XL.utils.encode_cell({r:ri,c:ci});
+        ws[cellRef]=ws[cellRef]||{t:'s',v:''};
+        const shade=ri%2===0?'FFF2FAFA':'FFFFFFFF';
+        const isFirstInGroup=GRP[COL_GRP[col]].cols[0]===col;
+        ws[cellRef].s={
+          fill:{fgColor:{rgb:shade}},
+          font:{sz:10},
+          border:isFirstInGroup?{left:{style:'medium',color:{rgb:'FF0B4F50'}}}:undefined,
+          alignment:{wrapText:false},
+        };
+      });
+    }
+  }catch(e){/* styling requires xlsx-style, skip gracefully */}
+
+  XL.utils.book_append_sheet(wb,ws,'OKR_Data');
+  XL.writeFile(wb,'okr-import-template-'+today()+'.xlsx');
+  showToast('Template ready — open OKR_Data sheet, add from row 5');
+}
+
+/* ── Import log helper ────────────────────────────────────────────────────── */
+function logLine(msg,type){
+  const log=document.getElementById('imp-log');
+  const wrap=document.getElementById('imp-log-wrap');
+  if(!log||!wrap)return;
+  wrap.style.display='';
+  const d=document.createElement('div');
+  d.className='imp-row imp-'+type;
+  const sym=type==='ok'?'✓':type==='warn'?'⚠':'✗';
+  d.innerHTML=`<span style="flex-shrink:0">${sym}</span><span>${msg}</span>`;
+  log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+}
+
+function trimRow(row){
+  const o={};
+  Object.keys(row).forEach(k=>o[k.trim()]=typeof row[k]==='string'?row[k].trim():row[k]);
+  return o;
+}
+
+/* ── Run import — flat sheet parser ──────────────────────────────────────── */
+async function runImport(file){
+  const log=document.getElementById('imp-log');
+  const btn=document.getElementById('imp-run-btn');
+  if(log)log.innerHTML='';
+  if(btn){btn.disabled=true;btn.style.opacity='.5';}
+
+  let XL;try{XL=await loadXLSX();}catch(e){logLine('Could not load Excel library: '+e.message,'err');if(btn){btn.disabled=false;btn.style.opacity='1';}return;}
+
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    try{
+      const wb=XL.read(ev.target.result,{type:'array',cellDates:true});
+
+      // Accept either 'OKR_Data' or first sheet
+      const sheetName=wb.SheetNames.includes('OKR_Data')?'OKR_Data':wb.SheetNames[0];
+      logLine('Reading sheet: "'+sheetName+'"','ok');
+      const ws=wb.Sheets[sheetName];
+      // sheet_to_json uses row2 (technical names) as header; skip rows 3&4 (friendly + instruction)
+      // We use header:1 so row1=banner is skipped, row2=tech names become keys, data starts row3
+      // But we have 4 header rows so we manually parse
+      const allRows=XL.utils.sheet_to_json(ws,{header:1,defval:''});
+      // Find the row that contains our FLAT_COLS technical names
+      let headerRowIdx=-1;
+      for(let i=0;i<Math.min(6,allRows.length);i++){
+        if(allRows[i].includes('dept_name')&&allRows[i].includes('obj_title')){headerRowIdx=i;break;}
+      }
+      if(headerRowIdx<0){logLine('Could not find header row — make sure you use the downloaded template','err');if(btn){btn.disabled=false;btn.style.opacity='1';}return;}
+      const techHeaders=allRows[headerRowIdx].map(v=>String(v||'').trim());
+      const rawRows=allRows.slice(headerRowIdx+1)
+        .filter(row=>row.some(v=>String(v||'').trim()!==''))
+        .map(row=>{
+          const obj={};
+          techHeaders.forEach((h,i)=>{if(h)obj[h]=String(row[i]||'').trim();});
+          return obj;
+        });
+
+      if(!rawRows.length){logLine('Sheet is empty — nothing to import','err');if(btn){btn.disabled=false;btn.style.opacity='1';}return;}
+
+      // Validate headers
+      const headers=Object.keys(rawRows[0]);
+      const missing=FLAT_COLS.filter(c=>!headers.includes(c));
+      if(missing.length>0){
+        logLine('Missing columns: '+missing.slice(0,6).join(', ')+(missing.length>6?' … and '+(missing.length-6)+' more':''),'err');
+        logLine('Make sure you are using the downloaded template without renaming columns.','err');
+        if(btn){btn.disabled=false;btn.style.opacity='1';}return;
+      }
+      logLine('Found header row at row '+(headerRowIdx+1)+' — '+rawRows.length+' data rows to process','ok');
+
+      // Snapshot current data BEFORE any changes — guarantees nothing is lost
+      // We copy deeply so that async render() calls cannot mutate our working arrays
+      const snapshot=JSON.parse(JSON.stringify(S.data));
+      const newDepts=[...snapshot.departments];
+      const newObjs=[...snapshot.objectives];
+      const newKRs=[...snapshot.keyResults];
+      const newInits=[...snapshot.initiatives];
+      const isSuperAdmin=S.currentUser.role==='super_admin';
+      logLine('Existing data snapshot: '+newDepts.length+' depts, '+newObjs.length+' objectives, '+newKRs.length+' KRs, '+newInits.length+' initiatives','ok');
+
+      // Carry-forward state
+      let cf={dept_id:'',dept_name:'',obj_id:'',obj_title:'',obj_description:'',obj_owner:'',
+        obj_period_from:'',obj_period_to:'',obj_period_year:'',obj_remarks:'',
+        kr_id:'',kr_title:'',kr_target:'',kr_current:'',kr_unit:'',kr_owner:'',
+        kr_period_from:'',kr_period_to:'',kr_period_year:'',kr_target_date:'',kr_remarks:''};
+
+      // ID resolution map (within this import session)
+      const idMap={};
+
+      let created=0,updated=0,skipped=0,errors=0;
+      let rowNum=1;
+
+      for(const rawRow of rawRows){
+        rowNum++;
+
+        // Skip truly blank rows
+        const hasContent=FLAT_COLS.some(c=>{const v=rawRow[c];return v!==null&&v!==undefined&&String(v).trim()!=='';});
+        if(!hasContent)continue;
+
+        // Merge with carry-forward (non-empty values override CF)
+        const row={};
+        FLAT_COLS.forEach(c=>{
+          const v=rawRow[c]!==undefined&&rawRow[c]!==null?String(rawRow[c]).trim():'';
+          row[c]=v||cf[c]||'';
+        });
+        // Update carry-forward with this row's non-empty values
+        FLAT_COLS.forEach(c=>{if(String(rawRow[c]||'').trim())cf[c]=String(rawRow[c]).trim();});
+
+        // Determine what level this row defines
+        const hasDept  =!!row.dept_name;
+        const hasObj   =!!row.obj_title;
+        const hasKR    =!!row.kr_title;
+        const hasInit  =!!row.init_title;
+
+        if(!hasDept){logLine('Row '+rowNum+': no dept_name — skipped','warn');skipped++;continue;}
+
+        // ── DEPARTMENT ────────────────────────────────────────────────────
+        let deptId=idMap[row.dept_id]||row.dept_id;
+        const existDeptIdx=deptId?newDepts.findIndex(d=>d.id===deptId):-1;
+        const existDeptByName=newDepts.findIndex(d=>d.name.toLowerCase()===row.dept_name.toLowerCase());
+
+        if(existDeptIdx>=0){
+          // Update existing dept
+          newDepts[existDeptIdx]=Object.assign({},newDepts[existDeptIdx],{name:row.dept_name,updatedAt:Date.now()});
+          deptId=newDepts[existDeptIdx].id;
+          if(!row.dept_id)updated++;
+        }else if(existDeptByName>=0){
+          // Match by name (no ID provided)
+          deptId=newDepts[existDeptByName].id;
+          logLine('Row '+rowNum+': Dept matched by name: '+row.dept_name,'ok');
+        }else{
+          // Create new dept
+          deptId=row.dept_id||uid();
+          newDepts.push({id:deptId,name:row.dept_name,createdAt:Date.now()});
+          created++;
+          logLine('Row '+rowNum+': Dept created: '+row.dept_name,'ok');
+        }
+        if(row.dept_id)idMap[row.dept_id]=deptId;
+        cf.dept_id=deptId;
+
+        if(!hasObj)continue; // dept-only row, done
+
+        // ── OBJECTIVE ─────────────────────────────────────────────────────
+        let objId=idMap[row.obj_id]||row.obj_id;
+        const existObjIdx=objId?newObjs.findIndex(o=>o.id===objId):-1;
+        const objPayload={departmentId:deptId,title:row.obj_title,description:row.obj_description||'',
+          owner:row.obj_owner||'',
+          periodFrom:row.obj_period_from?Number(row.obj_period_from):null,
+          periodTo:row.obj_period_to?Number(row.obj_period_to):null,
+          periodYear:row.obj_period_year?Number(row.obj_period_year):null,
+          remarks:row.obj_remarks||''};
+
+        if(existObjIdx>=0){
+          newObjs[existObjIdx]=Object.assign({},newObjs[existObjIdx],objPayload,{updatedAt:Date.now()});
+          objId=newObjs[existObjIdx].id;
+          updated++;
+          logLine('Row '+rowNum+': Obj updated: '+row.obj_title,'ok');
+        }else{
+          // Match by dept+title to avoid duplicate creates for repeated rows
+          const existByTitle=newObjs.findIndex(o=>o.departmentId===deptId&&o.title.toLowerCase()===row.obj_title.toLowerCase());
+          if(existByTitle>=0){
+            objId=newObjs[existByTitle].id;
+            // update it
+            newObjs[existByTitle]=Object.assign({},newObjs[existByTitle],objPayload,{updatedAt:Date.now()});
+          }else{
+            objId=row.obj_id||uid();
+            newObjs.push({id:objId,createdAt:Date.now(),...objPayload});
+            created++;
+            logLine('Row '+rowNum+': Obj created: '+row.obj_title,'ok');
+          }
+        }
+        if(row.obj_id)idMap[row.obj_id]=objId;
+        cf.obj_id=objId;
+
+        if(!hasKR)continue; // obj-only row, done
+
+        // ── KEY RESULT ────────────────────────────────────────────────────
+        let krId=idMap[row.kr_id]||row.kr_id;
+        const existKRIdx=krId?newKRs.findIndex(k=>k.id===krId):-1;
+        const krTarget=Number(row.kr_target)||0;
+        const krPayload={objectiveId:objId,title:row.kr_title,
+          current:Number(row.kr_current)||0,
+          unit:row.kr_unit||'',owner:row.kr_owner||'',
+          periodFrom:row.kr_period_from?Number(row.kr_period_from):null,
+          periodTo:row.kr_period_to?Number(row.kr_period_to):null,
+          periodYear:row.kr_period_year?Number(row.kr_period_year):null,
+          targetDate:row.kr_target_date?String(row.kr_target_date).slice(0,10):null,
+          remarks:row.kr_remarks||''};
+
+        if(existKRIdx>=0){
+          const merged=Object.assign({},newKRs[existKRIdx],krPayload,{updatedAt:Date.now()});
+          if(isSuperAdmin)merged.target=krTarget; // only super_admin can change target
+          newKRs[existKRIdx]=merged;
+          krId=newKRs[existKRIdx].id;
+          updated++;
+          logLine('Row '+rowNum+': KR updated: '+row.kr_title,'ok');
+        }else{
+          const existByTitle=newKRs.findIndex(k=>k.objectiveId===objId&&k.title.toLowerCase()===row.kr_title.toLowerCase());
+          if(existByTitle>=0){
+            krId=newKRs[existByTitle].id;
+            const merged=Object.assign({},newKRs[existByTitle],krPayload,{updatedAt:Date.now()});
+            if(isSuperAdmin)merged.target=krTarget;
+            newKRs[existByTitle]=merged;
+          }else{
+            krId=row.kr_id||uid();
+            newKRs.push({id:krId,createdAt:Date.now(),target:krTarget,...krPayload});
+            created++;
+            logLine('Row '+rowNum+': KR created: '+row.kr_title,'ok');
+          }
+        }
+        if(row.kr_id)idMap[row.kr_id]=krId;
+        cf.kr_id=krId;
+
+        if(!hasInit)continue; // KR-only row, done
+
+        // ── INITIATIVE ────────────────────────────────────────────────────
+        let initId=idMap[row.init_id]||row.init_id;
+        const existInitIdx=initId?newInits.findIndex(i=>i.id===initId):-1;
+        const initTarget=Number(row.init_target)||0;
+        const initPayload={keyResultId:krId,title:row.init_title,
+          current:Number(row.init_current)||0,
+          unit:row.init_unit||'',owner:row.init_owner||'',
+          periodFrom:row.init_period_from?Number(row.init_period_from):null,
+          periodTo:row.init_period_to?Number(row.init_period_to):null,
+          periodYear:row.init_period_year?Number(row.init_period_year):null,
+          targetDate:row.init_target_date?String(row.init_target_date).slice(0,10):null,
+          remarks:row.init_remarks||''};
+
+        if(existInitIdx>=0){
+          const merged=Object.assign({},newInits[existInitIdx],initPayload,{updatedAt:Date.now()});
+          if(isSuperAdmin)merged.target=initTarget;
+          newInits[existInitIdx]=merged;
+          updated++;
+          logLine('Row '+rowNum+': Initiative updated: '+row.init_title,'ok');
+        }else{
+          const existByTitle=newInits.findIndex(i=>i.keyResultId===krId&&i.title.toLowerCase()===row.init_title.toLowerCase());
+          if(existByTitle>=0){
+            const merged=Object.assign({},newInits[existByTitle],initPayload,{updatedAt:Date.now()});
+            if(isSuperAdmin)merged.target=initTarget;
+            newInits[existByTitle]=merged;
+          }else{
+            initId=row.init_id||uid();
+            newInits.push({id:initId,createdAt:Date.now(),target:initTarget,...initPayload});
+            created++;
+            logLine('Row '+rowNum+': Initiative created: '+row.init_title,'ok');
+          }
+        }
+      }
+
+      // ── Summary & apply ────────────────────────────────────────────────
+      logLine('─────────────────────────────────','ok');
+      logLine('Done — Created: '+created+' · Updated: '+updated+(skipped?' · Skipped: '+skipped:'')+(errors?' · Errors: '+errors:''),'ok');
+      logLine('Total after import: '+newDepts.length+' depts, '+newObjs.length+' objectives, '+newKRs.length+' KRs, '+newInits.length+' initiatives','ok');
+      // Merge back into snapshot (preserves pendingApprovals, users, and any other state)
+      persist(Object.assign({},snapshot,{departments:newDepts,objectives:newObjs,keyResults:newKRs,initiatives:newInits}));
+      showToast('Import complete — '+created+' created, '+updated+' updated, existing data preserved');
+      if(btn){btn.disabled=false;btn.style.opacity='1';}
+
+    }catch(e){logLine('Unexpected error: '+e.message,'err');if(btn){btn.disabled=false;btn.style.opacity='1';}}
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ── Wire upload modal interactivity ──────────────────────────────────────── */
+function initImportModal(){
+  setTimeout(()=>{
+    const zone=document.getElementById('imp-zone');
+    const fileIn=document.getElementById('imp-file');
+    const chosen=document.getElementById('imp-chosen');
+    const runBtn=document.getElementById('imp-run-btn');
+    const dlBtn=document.getElementById('dl-tmpl-btn');
+    let pendingFile=null;
+
+    if(zone&&fileIn){
+      zone.addEventListener('click',()=>fileIn.click());
+      zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag');});
+      zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
+      zone.addEventListener('drop',e=>{
+        e.preventDefault();zone.classList.remove('drag');
+        const f=e.dataTransfer.files[0];
+        if(f)setFile(f);
+      });
+      fileIn.addEventListener('change',()=>{if(fileIn.files[0])setFile(fileIn.files[0]);});
+    }
+
+    function setFile(f){
+      pendingFile=f;
+      if(chosen){chosen.style.display='';chosen.innerHTML=ic('xl','14px')+' <strong>'+f.name+'</strong> ('+fmtSize(f.size)+')';}
+      if(runBtn){runBtn.disabled=false;runBtn.style.opacity='1';}
+      const log=document.getElementById('imp-log');
+      const wrap=document.getElementById('imp-log-wrap');
+      if(log)log.innerHTML='';
+      if(wrap)wrap.style.display='none';
+    }
+
+    if(runBtn)runBtn.addEventListener('click',()=>{if(pendingFile)runImport(pendingFile);});
+    if(dlBtn)dlBtn.addEventListener('click',downloadTemplate);
+  },80);
+}
+
+function exportJSON(){
+  const b=new Blob([JSON.stringify(S.data,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(b);const a=document.createElement('a');
+  a.href=u;a.download=`okr-${today()}.json`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+}
+
+function loadSample(){
+  const d1=uid(),d2=uid(),o1=uid(),o2=uid(),o3=uid(),k1=uid(),k2=uid(),k3=uid(),k4=uid(),now=Date.now();
+  persist({
+    departments:[{id:d1,name:'Operations',createdAt:now},{id:d2,name:'Quality Assurance',createdAt:now}],
+    objectives:[
+      {id:o1,departmentId:d1,title:'Reduce production downtime',description:'Achieve world-class equipment availability.',owner:'A. Khalil',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'Focus on top 3 bottleneck lines.',createdAt:now-45*86400000},
+      {id:o2,departmentId:d1,title:'Improve workforce productivity',description:'Lift output per shift.',owner:'M. Rahman',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'',createdAt:now-45*86400000},
+      {id:o3,departmentId:d2,title:'Drive defect-free deliveries',description:'',owner:'S. Ahmed',periodFrom:1,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'',createdAt:now-45*86400000},
+    ],
+    keyResults:[
+      {id:k1,objectiveId:o1,title:'Cut unplanned downtime per month',target:100,current:72,unit:'hrs',owner:'A. Khalil',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'From 180→80 hrs',createdAt:now-45*86400000},
+      {id:k2,objectiveId:o1,title:'Increase OEE on Line 3',target:85,current:78,unit:'%',owner:'A. Khalil',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'',createdAt:now-45*86400000},
+      {id:k3,objectiveId:o2,title:'Lift output per shift',target:1200,current:950,unit:'units',owner:'M. Rahman',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'',createdAt:now-45*86400000},
+      {id:k4,objectiveId:o3,title:'Reduce customer-reported defects',target:500,current:420,unit:'PPM',owner:'S. Ahmed',periodFrom:1,periodTo:6,periodYear:2026,targetDate:'2026-06-30',remarks:'',createdAt:now-45*86400000},
+    ],
+    initiatives:[
+      {id:uid(),keyResultId:k1,title:'Deploy predictive maintenance on Line 1',target:1,current:1,unit:'',owner:'F. Hassan',periodFrom:4,periodTo:4,periodYear:2026,targetDate:'2026-04-15',remarks:'Done',createdAt:now-45*86400000},
+      {id:uid(),keyResultId:k1,title:'Operator training on TPM',target:100,current:60,unit:'% staff',owner:'F. Hassan',periodFrom:4,periodTo:5,periodYear:2026,targetDate:'2026-05-30',remarks:'',createdAt:now-30*86400000},
+      {id:uid(),keyResultId:k2,title:'SMED workshops on Line 3',target:4,current:2,unit:'sessions',owner:'A. Khalil',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-15',remarks:'',createdAt:now-30*86400000},
+      {id:uid(),keyResultId:k3,title:'Cell layout redesign',target:1,current:0,unit:'',owner:'M. Rahman',periodFrom:4,periodTo:5,periodYear:2026,targetDate:'2026-05-30',remarks:'Pending approval',createdAt:now-30*86400000},
+      {id:uid(),keyResultId:k4,title:'Implement Poka-Yoke at packing',target:5,current:4,unit:'stations',owner:'S. Ahmed',periodFrom:4,periodTo:6,periodYear:2026,targetDate:'2026-06-15',remarks:'',createdAt:now-30*86400000},
+    ]
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   USER MANAGEMENT
+═══════════════════════════════════════════════ */
+function saveUsers(users){S.users=users;ls.set(USR_KEY,users);}
+
+function upsertUser(payload,id){
+  let users=[...S.users];
+  if(id){const i=users.findIndex(u=>u.id===id);if(i>=0)users[i]=Object.assign({},users[i],payload);}
+  else users.push(Object.assign({id:uid()},payload));
+  saveUsers(users);render();
+}
+
+function delUser(id){
+  if(id==='u1')return; // cannot delete super admin
+  saveUsers(S.users.filter(u=>u.id!==id));render();
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER HELPERS
+═══════════════════════════════════════════════ */
+const pbar=(v,h=6)=>`<div class="pb" style="height:${h}px"><div class="pbf" style="width:${Math.min(100,Math.max(0,v||0))}%;background:${pclr(v||0)};height:100%"></div></div>`;
+const pill=sv=>{const s=STS[sv]||STS.not_started;return`<span class="pill" style="background:${s.bg};color:${s.fg}"><span class="dot" style="background:${s.dot}"></span>${s.l}</span>`;};
+const roleBadge=r=>{const x=ROLES[r]||ROLES.dept_emp;return`<span class="rbdg" style="background:${x.bg};color:${x.fg}">${x.l}</span>`;};
+const metaItem=(icn,val,mono=false)=>{if(!val&&val!==0)return'';return`<span class="mi">${ic(icn,'13px')}<span class="miv${mono?' mn':''}">${esc(val)}</span></span>`;};
+const perBadge=(f,t,y)=>{const s=fmtPeriod(f,t,y);return s?`<span class="pbdg">${ic('clk','11px')}${esc(s)}</span>`:''};
+
+/* period dropdown HTML */
+function periodDropdowns(pf,pt,py,prefix=''){
+  const mO=MONTHS.map((m,i)=>`<option value="${i+1}" ${pf==i+1?'selected':''}>${m}</option>`).join('');
+  const mO2=MONTHS.map((m,i)=>`<option value="${i+1}" ${pt==i+1?'selected':''}>${m}</option>`).join('');
+  const yO=YEARS.map(y=>`<option value="${y}" ${py==y?'selected':''}>${y}</option>`).join('');
+  const pid=prefix||Math.random().toString(36).slice(2,6);
+  return`
+    <div class="fl">
+      <div class="fll">Period <span style="font-size:11px;font-weight:400;color:var(--sub)">(From month → To month, Year)</span></div>
+      <div class="r3p">
+        <label class="fl"><div class="fll" style="font-weight:400;color:var(--sub)">From</div>
+          <select class="fi" name="periodFrom" id="pf-${pid}"><option value="">— Month —</option>${mO}</select>
+        </label>
+        <label class="fl"><div class="fll" style="font-weight:400;color:var(--sub)">To</div>
+          <select class="fi" name="periodTo" id="pt-${pid}"><option value="">— Month —</option>${mO2}</select>
+        </label>
+        <label class="fl"><div class="fll" style="font-weight:400;color:var(--sub)">Year</div>
+          <select class="fi" name="periodYear" id="py-${pid}">${yO}</select>
+        </label>
+      </div>
+      <div id="pp-${pid}" style="margin-top:7px;font-size:12px;color:var(--muted)"></div>
+    </div>`;
+}
+
+const statusNote=`<div class="inote">${ic('info','14px')}<div>Status is <strong>calculated automatically</strong> from progress (Actual ÷ Target) and target date.</div></div>`;
+
+/* ═══════════════════════════════════════════════
+   LOGIN PAGE
+═══════════════════════════════════════════════ */
+function renderLogin(err){
+  document.getElementById('login-page').classList.remove('hidden');
+  document.getElementById('app-shell').classList.add('hidden');
+  document.getElementById('login-page').innerHTML=`
+    <div class="login-box anim">
+      <div class="login-logo">
+        <div class="login-lm">${ic('target','28px')}</div>
+        <h1 class="df" style="font-size:28px;font-weight:600">OKR Atlas</h1>
+        <p style="color:var(--muted);font-size:14px;margin-top:4px">Continuous Improvement Platform</p>
+      </div>
+      <div class="card cpl">
+        <div style="margin-bottom:20px"><div class="fll" style="font-size:15px;font-weight:600;color:var(--ink)">Sign in</div></div>
+        ${err?`<div style="padding:10px 12px;border-radius:6px;background:rgba(155,51,56,.1);color:var(--dng);font-size:13px;margin-bottom:16px">${esc(err)}</div>`:''}
+        <form id="login-form">
+          <div style="margin-bottom:14px">
+            <label class="fl"><div class="fll">Username</div>
+              <input class="fi" name="username" placeholder="Enter username" autofocus autocomplete="username">
+            </label>
+          </div>
+          <div style="margin-bottom:20px;position:relative">
+            <label class="fl"><div class="fll">Password</div>
+              <input class="fi" name="password" type="password" id="pw-input" placeholder="Enter password" autocomplete="current-password">
+            </label>
+            <button type="button" id="pw-toggle" style="position:absolute;right:10px;bottom:9px;padding:0;color:var(--sub)">${ic('eye','16px')}</button>
+          </div>
+          <button type="submit" class="btn bp" style="width:100%;justify-content:center">Sign in</button>
+        </form>
+        <div style="margin-top:16px;padding:10px 12px;border-radius:6px;background:rgba(11,79,80,.07);font-size:12px;color:var(--muted)">
+          ${ic('info','13px')} Default super admin: <span class="mn">superadmin / Admin@1234</span>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('login-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target);
+    const un=fd.get('username').trim().toLowerCase();
+    const pw=fd.get('password');
+    const user=S.users.find(u=>u.username.toLowerCase()===un&&u.password===pw);
+    if(!user){renderLogin('Incorrect username or password.');return;}
+    S.currentUser=user;
+    ls.set(SES_KEY,user.id);
+    showApp();
+  });
+
+  const pwi=document.getElementById('pw-input');
+  const pwt=document.getElementById('pw-toggle');
+  if(pwt&&pwi){
+    pwt.addEventListener('click',()=>{
+      const show=pwi.type==='password';
+      pwi.type=show?'text':'password';
+      pwt.innerHTML=ic(show?'eyeoff':'eye','16px');
+    });
+  }
+}
+
+function showApp(){
+  document.getElementById('login-page').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+  render();
+}
+
+/* ═══════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════ */
+function renderHeader(){
+  const u=S.currentUser;
+  const initials=u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const hdr=document.getElementById('hdr-right');
+  let btns='';
+  const pendAll=(S.data.pendingApprovals||[]).filter(a=>a.status==='pending');
+  const myPend=S.currentUser.role==='dept_head'?pendAll.filter(a=>a.departmentId===S.currentUser.departmentId):pendAll;
+  const pCount=myPend.length;
+  if(can('manage_users')) btns+=`<button class="btn bg bsm" data-action="go-users">${ic('users','14px')}Users</button>`;
+  if(can('import_excel')||S.currentUser.role==='super_admin') btns+=`<button class="btn bg bsm" data-action="open-import">${ic('upload','14px')}Import</button>`;
+  if(can('export')){
+    btns+=`<div class="exp-wrap" id="exp-wrap">`;
+    btns+=`<button class="btn bg bsm" data-action="toggle-exp">${ic('dl','14px')}Export ${ic('cd','11px')}</button>`;
+    btns+=`<div class="exp-drop hidden" id="exp-drop">`;
+    btns+=`<div class="exp-grp">Backup</div>`;
+    btns+=`<button data-action="export">${ic('bk2','14px')}Download JSON</button>`;
+    btns+=`<div class="exp-sep"></div><div class="exp-grp">Excel</div>`;
+    btns+=`<button data-action="excel-all">${ic('xl','14px')}Excel — All Departments</button>`;
+    if(S.view==='dept'&&S.selDept) btns+=`<button data-action="excel-dept">${ic('xl','14px')}Excel — This Department</button>`;
+    btns+=`<div class="exp-sep"></div><div class="exp-grp">PDF Report</div>`;
+    btns+=`<button data-action="pdf-all">${ic('pdf','14px')}PDF — All Departments</button>`;
+    if(S.view==='dept'&&S.selDept) btns+=`<button data-action="pdf-dept">${ic('pdf','14px')}PDF — This Department</button>`;
+    btns+=`</div></div>`;}
+
+  if((S.currentUser.role==='dept_head'||S.currentUser.role==='admin'||S.currentUser.role==='super_admin')&&pCount>0)
+    btns+=`<button class="btn bg bsm" data-action="go-dash" style="position:relative">${ic('alrt','14px')}Approvals<span class="abadge">${pCount}</span></button>`;
+  if(can('add_dept')||S.currentUser.role==='super_admin') btns+=`<button class="btn bp bsm" data-action="add-dept">${ic('plus')}Department</button>`;
+  btns+=`<div class="uchip" title="${esc(u.username)}">${roleBadge(u.role)}<div class="uav">${esc(initials)}</div><span style="font-size:13px;font-weight:500">${esc(u.name)}</span></div>`;
+  btns+=`<button class="ib" data-action="logout" title="Sign out">${ic('logout','16px')}</button>`;
+  hdr.innerHTML=btns;
+}
+
+/* ═══════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════ */
+function renderDash(){
+  const {departments:depts,objectives:objs,keyResults:krs,initiatives:inits}=S.data;
+  if(!depts.length){
+    return`<div class="anim" style="text-align:center;padding:64px 24px">
+      <div style="width:64px;height:64px;border-radius:16px;background:rgba(11,79,80,.12);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:24px">${ic('target')}</div>
+      <h2 class="df" style="font-size:30px;font-weight:600;margin-bottom:12px">Set the direction.</h2>
+      <p style="color:var(--muted);max-width:400px;margin:0 auto 28px">Add a department, then layer in objectives, key results, and initiatives.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        ${(can('add_dept')||S.currentUser.role==='super_admin')?`<button class="btn bp" data-action="add-dept">${ic('plus')}Add first department</button>`:''}
+        ${(can('add_dept')||S.currentUser.role==='super_admin')?`<button class="btn bsc" data-action="load-sample">${ic('sp')}Try sample data</button>`:''}
+      </div>
+    </div>`;
+  }
+  const overall=avg(depts.map(d=>deptPct(d.id)));
+  return`<div class="anim">
+    <div class="card cpl hero">
+      <div class="hg">
+        <div>
+          <div class="hl">Organization-wide progress</div>
+          <div class="hn df mn" style="color:${pclr(overall)}">${overall}<small>%</small></div>
+          <div style="margin-top:14px">${pbar(overall,8)}</div>
+          <div style="font-size:14px;color:var(--muted);margin-top:12px">Across ${depts.length} dept${depts.length===1?'':'s'}</div>
+        </div>
+        <div class="st"><div class="sth">${ic('target','13px')}<span>Objectives</span></div><div class="stn df mn">${objs.length}</div></div>
+        <div class="st"><div class="sth">${ic('list','13px')}<span>Key Results</span></div><div class="stn df mn">${krs.length}</div></div>
+        <div class="st"><div class="sth">${ic('bulb','13px')}<span>Initiatives</span></div><div class="stn df mn">${inits.length}</div></div>
+      </div>
+    </div>
+    <div class="sh">
+      <h3 class="stit df">Departments</h3>
+      ${(can('add_dept')||S.currentUser.role==='super_admin')?`<button class="btn bp bsm" data-action="add-dept">${ic('plus')}Department</button>`:''}
+    </div>
+    <div class="g2">${depts.map(d=>{
+      const p=deptPct(d.id),sv=deptSts(d.id),os=objsFor(d.id),krc=os.reduce((s,o)=>s+krsFor(o.id).length,0);
+      return`<div class="card cp dc" data-action="open-dept" data-id="${d.id}">
+        <div class="dh">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="dm">${ic('bld','20px')}</div>
+            <div><div class="dn">${esc(d.name)}</div><div class="dme">${os.length} obj · ${krc} KR</div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          ${pill(sv)}<span class="mn" style="font-weight:600;color:${pclr(p)}">${p}%</span>
+        </div>
+        ${pbar(p)}
+        ${S.currentUser.role==='super_admin'?`
+          <div class="action-bar" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bdrs)">
+            <button class="acbtn acbtn-ed" data-action="edit-dept" data-id="${d.id}" data-stop>${ic('pen','13px')} Edit</button>
+            <button class="acbtn acbtn-dl" data-action="del-dept" data-id="${d.id}" data-stop>${ic('trash','13px')} Delete</button>
+          </div>`:''}
+      </div>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   DEPT VIEW
+═══════════════════════════════════════════════ */
+function renderDept(){
+  const dept=S.data.departments.find(d=>d.id===S.selDept);
+  if(!dept)return'<div>Not found</div>';
+  const os=objsFor(dept.id),p=deptPct(dept.id),sv=deptSts(dept.id);
+  const canAddObj=can('add_obj',{departmentId:dept.id});
+
+  // Pending approvals panel (visible to dept_head, admin, super_admin)
+  const canApprove=S.currentUser.role!=='dept_emp';
+  const deptPending=canApprove?(S.data.pendingApprovals||[]).filter(a=>a.status==='pending'&&(
+    a.departmentId===dept.id||S.currentUser.role==='super_admin'||S.currentUser.role==='admin'
+  )):[];
+  const approvalPanel=deptPending.length?`
+    <div class="apanel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px">
+          ${ic('alrt','16px')}<span>Pending Approvals</span>
+          <span class="abadge">${deptPending.length}</span>
+        </div>
+      </div>
+      ${deptPending.map(rec=>{
+        const actionLabel=rec.isDelete?'Delete':rec.action==='quick_update'?'Update Progress':'Edit Details';
+        const actionIcon=rec.isDelete?'trash':rec.action==='quick_update'?'zap':'pen';
+        let changeDesc='';
+        if(rec.isDelete) changeDesc='<span style="color:var(--dng);font-size:12px">Requesting deletion</span>';
+        else if(rec.action==='quick_update') changeDesc=`<span style="font-size:12px;color:var(--muted)">New actual: <strong class="mn" style="color:var(--ink2)">${rec.payload?.current??'?'}</strong></span>`;
+        else changeDesc=`<span style="font-size:12px;color:var(--muted)">Editing: <strong>${esc(rec.payload?.title||rec.entityTitle)}</strong></span>`;
+        return `<div class="aprec">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+              <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:2px 6px;border-radius:4px;background:rgba(11,79,80,.10);color:var(--acc)">${actionLabel}</span>
+              <span style="font-size:13px;font-weight:600">${esc(rec.entityTitle)}</span>
+            </div>
+            <div style="margin-bottom:6px">${changeDesc}</div>
+            <div style="font-size:11px;color:var(--sub)">Requested by <strong>${esc(rec.requestedByName)}</strong> · ${timeAgo(rec.requestedAt)}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button class="btn bp bsm" style="font-size:12px;padding:5px 10px" data-action="approve-req" data-id="${rec.id}">Approve</button>
+            <button class="btn bsm" style="font-size:12px;padding:5px 10px;background:rgba(192,57,43,.1);color:var(--dng)" data-action="reject-req" data-id="${rec.id}">Reject</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`:'';
+
+  const body=os.length?os.map(o=>renderObj(o,dept)).join(''):`
+    <div class="ei">
+      <div style="font-size:32px;color:var(--sub);margin-bottom:12px">${ic('target')}</div>
+      <p style="margin-bottom:16px">No objectives yet for ${esc(dept.name)}.</p>
+      ${canAddObj?`<button class="btn bp bsm" data-action="add-obj">${ic('plus')}Add objective</button>`:''}
+    </div>`;
+  return`<div class="anim">
+    <button class="back" data-action="back">${ic('bk','16px')}All departments</button>
+    ${approvalPanel}
+    <div class="card cpl" style="margin-bottom:24px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+        <div>
+          <div class="hl">Department</div>
+          <h1 class="df" style="font-size:34px;font-weight:600;line-height:1.1;margin-bottom:10px">${esc(dept.name)}</h1>
+          <div style="display:flex;align-items:center;gap:10px">${pill(sv)}<span style="font-size:13px;color:var(--muted)">${os.length} objective${os.length===1?'':'s'}</span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="hl">Progress</div>
+          <div class="df mn" style="font-size:40px;font-weight:600;color:${pclr(p)}">${p}%</div>
+          <div style="width:120px;margin-top:10px">${pbar(p)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="sh" style="margin-top:0">
+      <h2 class="df" style="font-size:18px;font-weight:600">Objectives</h2>
+      ${canAddObj?`<button class="btn bp bsm" data-action="add-obj">${ic('plus')}Objective</button>`:''}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">${body}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   OBJECTIVE ROW
+═══════════════════════════════════════════════ */
+function renderObj(obj,dept){
+  const p=objPct(obj),sv=objSts(obj),exp=S.expObjs.has(obj.id),ks=krsFor(obj.id);
+  const ctx={departmentId:obj.departmentId};
+  const canEdit=can('edit_obj',ctx),canDel=can('delete_obj',ctx),canAddKR=can('add_kr',ctx);
+  return`<div class="card or">
+    <div class="oh">
+      <button class="tog${exp?' open':''}" data-action="tog-obj" data-id="${obj.id}">${ic(exp?'cd':'cr','14px')}</button>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <span class="tag to">OBJ</span>${pill(sv)}${perBadge(obj.periodFrom,obj.periodTo,obj.periodYear)}
+            </div>
+            <div class="ot">${esc(obj.title)}</div>
+            ${obj.description?`<div class="odesc">${esc(obj.description)}</div>`:''}
+            <div class="mr">${metaItem('usr',obj.owner)}</div>
+            ${obj.remarks?`<div class="rmk"><strong style="color:var(--muted)">Remarks:</strong> ${esc(obj.remarks)}</div>`:''}
+          </div>
+          <div class="rb">
+            <div style="text-align:right;min-width:72px">
+              <div class="mn" style="font-weight:600;font-size:17px;color:${pclr(p)}">${p}%</div>
+              <div style="width:72px;margin-top:4px">${pbar(p,4)}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              ${canEdit?`<button class="acbtn acbtn-ed" data-action="edit-obj" data-id="${obj.id}">${ic('pen','13px')} Edit</button>`:''}
+              ${canDel?`<button class="acbtn acbtn-dl" data-action="del-obj" data-id="${obj.id}">${ic('trash','13px')} Delete</button>`:''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${exp?`<div class="ch">
+      ${ks.length?ks.map(k=>renderKR(k,obj)).join(''):'<div class="el">No key results yet.</div>'}
+      ${canAddKR?`<div style="padding-top:14px;border-top:2px solid rgba(11,79,80,.15);margin-top:14px">
+        <button class="btn bp" style="font-size:13px;padding:8px 16px" data-action="add-kr" data-id="${obj.id}">
+          ${ic('plus','15px')} Add Key Result
+        </button>
+      </div>`:''}
+    </div>`:''}
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   KR ROW
+═══════════════════════════════════════════════ */
+function renderKR(kr,obj){
+  const p=krPct(kr),sv=krSts(kr),exp=S.expKRs.has(kr.id),ins=initsFor(kr.id);
+  const ctx={departmentId:obj.departmentId};
+  const canEdit=can('edit_kr',ctx),canDel=can('delete_kr',ctx),canAddInit=can('add_init',ctx);
+  const active=isActive(kr);
+  const pendLbl=!active?pendingLabel(kr):null;
+  return`<div class="kr" style="${!active?'border-color:rgba(11,79,80,.15);opacity:.85':''}">
+    <div class="krh">
+      <button class="tog-sm${exp?' open':''}" data-action="tog-kr" data-id="${kr.id}">${ic(exp?'cd':'cr','13px')}</button>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+              <span class="tag tk">KR</span>
+              ${pendLbl
+                ?`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(246,143,61,.12);color:#C47020;font-weight:500">${ic('clk','11px')} Starts ${esc(pendLbl)}</span>`
+                :pill(sv)}
+              ${perBadge(kr.periodFrom,kr.periodTo,kr.periodYear)}
+            </div>
+            <div class="krt">${esc(kr.title)}</div>
+            <div class="mr" style="margin-top:8px">
+              <span class="mn" style="font-size:12px">
+                <span style="color:var(--sub)">actual</span> <span style="color:var(--ink2)">${kr.current??0}</span>
+                <span style="color:var(--sub)"> / target</span> <span style="color:var(--ink2)">${kr.target??0}</span>
+                ${kr.unit?`<span style="color:var(--sub)"> ${esc(kr.unit)}</span>`:''}
+              </span>
+              ${metaItem('usr',kr.owner)}${metaItem('cal',fmtDate(kr.targetDate))}
+            </div>
+            ${kr.remarks?`<div style="margin-top:6px;font-size:12px;font-style:italic;color:var(--muted)">${esc(kr.remarks)}</div>`:''}
+            ${(kr.attachments||[]).length?`<div class="attlist">${(kr.attachments||[]).map(a=>`<a class="att-chip" href="${a.data}" download="${esc(a.name)}" title="Uploaded by ${esc(a.uploadedBy||'')} · ${fmtSize(a.size)}" onclick="event.stopPropagation()">${ic('clip','11px')}<span>${esc(a.name)}</span></a>${canEdit?`<button class="att-del" data-action="del-attach" data-kind="keyResults" data-eid="${kr.id}" data-aid="${a.id}" title="Remove attachment">×</button>`:''}`).join('')}</div>`:''}
+            <div class="action-bar">
+              ${canEdit?`<button class="acbtn acbtn-up" data-action="quick-kr" data-id="${kr.id}">${ic('zap','13px')} Update Actual</button>`:''}
+              ${canEdit?`<button class="acbtn acbtn-ed" data-action="edit-kr" data-id="${kr.id}">${ic('pen','13px')} Edit</button>`:''}
+              ${canDel?`<button class="acbtn acbtn-dl" data-action="del-kr" data-id="${kr.id}">${ic('trash','13px')} Delete</button>`:''}
+              ${(kr.attachments||[]).length?`<span class="att-count" style="margin-left:4px" title="${(kr.attachments||[]).length} file(s) attached">${ic('clip','11px')}${(kr.attachments||[]).length}</span>`:''}
+            </div>
+          </div>
+          <div style="text-align:right;min-width:64px;flex-shrink:0">
+            <div class="mn" style="font-weight:600;font-size:15px;color:${pclr(p)}">${active?p+'%':'—'}</div>
+            ${active?`<div style="width:64px;margin-top:5px">${pbar(p,4)}</div>`:''}
+          </div>
+        </div>
+      </div>
+    </div>
+    ${exp?`<div class="ich">
+      ${ins.length?ins.map(i=>renderInit(i,obj)).join(''):'<div class="el" style="font-size:12px;padding-left:24px">No initiatives yet.</div>'}
+      ${canAddInit?`<button class="al" style="font-size:12px" data-action="add-init" data-id="${kr.id}">${ic('plus','12px')}Add initiative</button>`:''}
+    </div>`:''}
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   INITIATIVE ROW
+═══════════════════════════════════════════════ */
+function renderInit(init,obj){
+  const p=initPct(init),sv=initSts(init);
+  const ctx={departmentId:obj.departmentId};
+  const canEdit=can('edit_init',ctx),canDel=can('delete_init',ctx);
+  const active=isActive(init);
+  const pendLbl=!active?pendingLabel(init):null;
+  return`<div class="ir" style="${!active?'opacity:.8':''}">
+    <span style="color:var(--ora);margin-top:2px;flex-shrink:0">${ic('bulb','14px')}</span>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:14px;font-weight:500">${esc(init.title)}</span>
+            ${pendLbl
+              ?`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(246,143,61,.12);color:#C47020;font-weight:500">${ic('clk','11px')} Starts ${esc(pendLbl)}</span>`
+              :pill(sv)}
+            ${perBadge(init.periodFrom,init.periodTo,init.periodYear)}
+          </div>
+          <div class="mr" style="margin-top:5px">
+            <span class="mn" style="font-size:12px;color:var(--ink2)">${init.current??0}/${init.target??0}${init.unit?' '+esc(init.unit):''}</span>
+            ${metaItem('usr',init.owner)}${metaItem('cal',fmtDate(init.targetDate))}
+          </div>
+          ${init.remarks?`<div style="font-size:12px;font-style:italic;color:var(--muted);margin-top:3px">${esc(init.remarks)}</div>`:''}
+          ${(init.attachments||[]).length?`<div class="attlist">${(init.attachments||[]).map(a=>`<a class="att-chip" href="${a.data}" download="${esc(a.name)}" title="Uploaded by ${esc(a.uploadedBy||'')} · ${fmtSize(a.size)}" onclick="event.stopPropagation()">${ic('clip','11px')}<span>${esc(a.name)}</span></a>${canEdit?`<button class="att-del" data-action="del-attach" data-kind="initiatives" data-eid="${init.id}" data-aid="${a.id}" title="Remove">×</button>`:''}`).join('')}</div>`:''}
+          <div class="action-bar">
+            ${canEdit?`<button class="acbtn acbtn-up" data-action="quick-init" data-id="${init.id}">${ic('zap','13px')} Update Actual</button>`:''}
+            ${canEdit?`<button class="acbtn acbtn-ed" data-action="edit-init" data-id="${init.id}">${ic('pen','13px')} Edit</button>`:''}
+            ${canDel?`<button class="acbtn acbtn-dl" data-action="del-init" data-id="${init.id}">${ic('trash','13px')} Delete</button>`:''}
+            ${(init.attachments||[]).length?`<span class="att-count" style="margin-left:4px" title="${(init.attachments||[]).length} file(s) attached">${ic('clip','11px')}${(init.attachments||[]).length}</span>`:''}
+          </div>
+        </div>
+        <div style="text-align:right;min-width:56px;flex-shrink:0">
+          <div class="mn" style="font-weight:600;font-size:13px;color:${pclr(p)}">${active?p+'%':'—'}</div>
+          ${active?`<div style="width:56px;margin-top:4px">${pbar(p,3)}</div>`:''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   USERS PAGE
+═══════════════════════════════════════════════ */
+function renderUsersPage(){
+  const depts=S.data.departments;
+  const rows=S.users.map(u=>{
+    const dept=depts.find(d=>d.id===u.departmentId);
+    const isSelf=u.id===S.currentUser.id;
+    return`<tr>
+      <td><strong>${esc(u.name)}</strong><div style="font-size:12px;color:var(--muted)" class="mn">${esc(u.username)}</div></td>
+      <td>${roleBadge(u.role)}</td>
+      <td style="font-size:13px;color:var(--muted)">${dept?esc(dept.name):'All departments'}</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="ib" data-action="edit-user" data-id="${u.id}" title="Edit">${ic('pen')}</button>
+          ${!isSelf&&u.id!=='u1'?`<button class="ib d" data-action="del-user" data-id="${u.id}" title="Delete">${ic('trash')}</button>`:'<span style="width:30px"></span>'}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  return`<div class="anim">
+    <button class="back" data-action="back">${ic('bk','16px')}Dashboard</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div>
+        <h1 class="df" style="font-size:28px;font-weight:600">User Management</h1>
+        <p style="color:var(--muted);font-size:14px;margin-top:4px">${S.users.length} user${S.users.length===1?'':'s'} registered</p>
+      </div>
+      <button class="btn bp bsm" data-action="add-user">${ic('plus')}Add user</button>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <table class="utbl">
+        <thead><tr><th>Name / Username</th><th>Role</th><th>Department</th><th style="width:80px">Actions</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px;padding:12px 16px;border-radius:8px;background:rgba(11,79,80,.06);font-size:13px;color:var(--muted);line-height:1.6">
+      ${ic('info','14px')} <strong>Role permissions:</strong>
+      <strong>Super Admin</strong> — full access including editing targets and managing users.
+      <strong>Admin</strong> — manage all departments/OKRs; cannot edit targets or manage users.
+      <strong>Dept Head</strong> — manage objectives, KRs, and initiatives in their assigned department.
+      <strong>Employee</strong> — add and update initiatives in their assigned department only.
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════════ */
+const TLBL={department:'Department',objective:'Objective',keyResult:'Key Result',initiative:'Initiative',user:'User',quick:'Update Progress',bulksetup:'Add Key Results & Initiatives'};
+
+/* ═══════════════════════════════════════════════
+   BULK KR + INITIATIVE SETUP MODAL
+═══════════════════════════════════════════════ */
+function mkKR(){
+  return{_id:'kr-'+uid(),title:'',target:'',unit:'',owner:'',periodFrom:'',periodTo:'',periodYear:String(new Date().getFullYear()),targetDate:'',remarks:'',inits:[]};
+}
+function mkInit(){
+  return{_id:'init-'+uid(),title:'',target:'',unit:'',owner:'',periodFrom:'',periodTo:'',periodYear:String(new Date().getFullYear()),targetDate:'',remarks:''};
+}
+
+function renderBulkSetupModal(){
+  const m=S.modal;
+  const objTitle=m.objTitle||'this objective';
+  const krs=S.bulkKRs;
+
+  const monthOpts=MONTHS.map((mn,i)=>`<option value="${i+1}">${mn}</option>`).join('');
+  const yOpts=YEARS.map(y=>`<option value="${y}">${y}</option>`).join('');
+
+  function selMonth(name,val){
+    return`<select class="fi" name="${name}" style="font-size:12px;padding:5px 7px">
+      <option value="">Month</option>${MONTHS.map((mn,i)=>`<option value="${i+1}" ${val==i+1?'selected':''}>${mn}</option>`).join('')}
+    </select>`;}
+  function selYear(name,val){
+    return`<select class="fi" name="${name}" style="font-size:12px;padding:5px 7px">
+      ${YEARS.map(y=>`<option value="${y}" ${val==y?'selected':''}>${y}</option>`).join('')}
+    </select>`;}
+
+  const krsHTML=krs.map((kr,ki)=>{
+    const initsHTML=kr.inits.map((init,ii)=>`
+      <div class="bulk-init" id="init-${init._id}">
+        <button type="button" class="bulk-remove" onclick="bulkRemoveInit('${kr._id}','${init._id}')" title="Remove initiative">✕</button>
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
+          <span class="bulk-init-num">${ii+1}</span>
+          <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--ora)">Initiative</span>
+        </div>
+        <div style="margin-bottom:8px">
+          <div class="fll" style="font-size:11px">Title <span class="req">*</span></div>
+          <input class="fi" style="font-size:13px" placeholder="e.g. Deploy predictive maintenance" value="${esc(init.title)}"
+            oninput="bulkUpdate('${kr._id}','${init._id}','title',this.value)">
+        </div>
+        <div class="r3" style="margin-bottom:8px">
+          <label class="fl"><div class="fll" style="font-size:11px">Target <span class="req">*</span></div>
+            <input class="fi mn" type="number" step="any" placeholder="100" value="${esc(init.target)}" style="font-size:12px;padding:6px 8px"
+              oninput="bulkUpdate('${kr._id}','${init._id}','target',this.value)"></label>
+          <label class="fl"><div class="fll" style="font-size:11px">Current</div>
+            <input class="fi mn" type="number" step="any" placeholder="0" value="0" style="font-size:12px;padding:6px 8px"
+              oninput="bulkUpdate('${kr._id}','${init._id}','current',this.value)"></label>
+          <label class="fl"><div class="fll" style="font-size:11px">Unit</div>
+            <input class="fi" placeholder="hrs, %" value="${esc(init.unit)}" style="font-size:12px;padding:6px 8px"
+              oninput="bulkUpdate('${kr._id}','${init._id}','unit',this.value)"></label>
+        </div>
+        <div class="r2" style="margin-bottom:8px">
+          <label class="fl"><div class="fll" style="font-size:11px">Owner</div>
+            <input class="fi" placeholder="Person responsible" value="${esc(init.owner)}" style="font-size:12px;padding:6px 8px"
+              oninput="bulkUpdate('${kr._id}','${init._id}','owner',this.value)"></label>
+          <label class="fl"><div class="fll" style="font-size:11px">Target date</div>
+            <input class="fi" type="date" value="${esc(init.targetDate)}" style="font-size:12px;padding:6px 8px"
+              oninput="bulkUpdate('${kr._id}','${init._id}','targetDate',this.value)"></label>
+        </div>
+        <div class="fll" style="font-size:11px;margin-bottom:4px">Period</div>
+        <div class="r3p">
+          <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">From</div>
+            ${selMonth('iFrom-'+init._id,init.periodFrom)}</label>
+          <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">To</div>
+            ${selMonth('iTo-'+init._id,init.periodTo)}</label>
+          <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">Year</div>
+            ${selYear('iYear-'+init._id,init.periodYear)}</label>
+        </div>
+      </div>`).join('');
+
+    return`
+      <div class="bulk-kr" id="kr-${kr._id}">
+        <div class="bulk-kr-head">
+          <span class="bulk-kr-num">${ki+1}</span>
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);flex:1">Key Result</span>
+          ${krs.length>1?`<button type="button" onclick="bulkRemoveKR('${kr._id}')" style="padding:3px 8px;border-radius:4px;font-size:12px;color:var(--dng);background:rgba(192,57,43,.08);border:none;cursor:pointer">✕ Remove</button>`:''}
+        </div>
+        <div class="bulk-kr-body">
+          <div style="margin-bottom:8px">
+            <div class="fll" style="font-size:11px">Key Result title <span class="req">*</span></div>
+            <input class="fi" style="font-size:14px;font-weight:500" placeholder="e.g. Cut unplanned downtime by 50%"
+              value="${esc(kr.title)}" oninput="bulkUpdate('${kr._id}',null,'title',this.value)">
+          </div>
+          <div class="r3" style="margin-bottom:8px">
+            <label class="fl"><div class="fll" style="font-size:11px">Target <span class="req">*</span></div>
+              <input class="fi mn" type="number" step="any" placeholder="100" value="${esc(kr.target)}" style="font-size:13px;padding:7px 10px"
+                oninput="bulkUpdate('${kr._id}',null,'target',this.value)"></label>
+            <label class="fl"><div class="fll" style="font-size:11px">Current</div>
+              <input class="fi mn" type="number" step="any" placeholder="0" value="0" style="font-size:13px;padding:7px 10px"
+                oninput="bulkUpdate('${kr._id}',null,'current',this.value)"></label>
+            <label class="fl"><div class="fll" style="font-size:11px">Unit</div>
+              <input class="fi" placeholder="hrs, %, $…" value="${esc(kr.unit)}" style="font-size:13px;padding:7px 10px"
+                oninput="bulkUpdate('${kr._id}',null,'unit',this.value)"></label>
+          </div>
+          <div class="r2" style="margin-bottom:8px">
+            <label class="fl"><div class="fll" style="font-size:11px">Owner</div>
+              <input class="fi" placeholder="Person responsible" value="${esc(kr.owner)}" style="font-size:13px;padding:7px 10px"
+                oninput="bulkUpdate('${kr._id}',null,'owner',this.value)"></label>
+            <label class="fl"><div class="fll" style="font-size:11px">Target date</div>
+              <input class="fi" type="date" value="${esc(kr.targetDate)}" style="font-size:13px;padding:7px 10px"
+                oninput="bulkUpdate('${kr._id}',null,'targetDate',this.value)"></label>
+          </div>
+          <div class="fll" style="font-size:11px;margin-bottom:4px">Period</div>
+          <div class="r3p" style="margin-bottom:12px">
+            <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">From</div>
+              ${selMonth('kFrom-'+kr._id,kr.periodFrom)}</label>
+            <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">To</div>
+              ${selMonth('kTo-'+kr._id,kr.periodTo)}</label>
+            <label class="fl"><div class="fll" style="font-size:10px;font-weight:400;color:var(--sub)">Year</div>
+              ${selYear('kYear-'+kr._id,kr.periodYear)}</label>
+          </div>
+          <div class="fll" style="font-size:11px;margin-bottom:6px">Remarks</div>
+          <textarea class="fi" rows="1" placeholder="Optional notes…" style="font-size:12px;margin-bottom:10px"
+            oninput="bulkUpdate('${kr._id}',null,'remarks',this.value)">${esc(kr.remarks)}</textarea>
+
+          <!-- Initiatives for this KR -->
+          <div style="border-top:1px solid var(--bdrs);padding-top:10px">
+            <div style="font-size:11px;font-weight:600;color:var(--ora);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">
+              ${ic('bulb','12px')} Initiatives (${kr.inits.length})
+            </div>
+            ${initsHTML}
+            <button type="button" class="bulk-add-row" onclick="bulkAddInit('${kr._id}')">
+              ${ic('plus','14px')} Add initiative to this KR
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  return`<div class="mbg">
+    <div class="mw" style="max-width:680px;max-height:92vh;display:flex;flex-direction:column">
+      <div class="mh" style="flex-shrink:0">
+        <div>
+          <div class="ml">After creating objective</div>
+          <div class="mt df">Add Key Results &amp; Initiatives</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="btn bg bsm" onclick="bulkSkip()">Skip for now</button>
+          <button type="button" class="ib" onclick="bulkSkip()">${ic('x')}</button>
+        </div>
+      </div>
+      <div style="padding:10px 24px 0;flex-shrink:0;font-size:13px;color:var(--muted);border-bottom:1px solid var(--bdrs);padding-bottom:12px">
+        Setting up: <strong style="color:var(--ink)">${esc(objTitle)}</strong>
+        &nbsp;·&nbsp; ${ic('info','12px')} Add as many KRs and initiatives as you need. You can always add more later.
+      </div>
+      <div style="overflow-y:auto;flex:1;padding:20px 24px">
+        <div id="bulk-krs-list">${krsHTML}</div>
+        <button type="button" class="bulk-add-kr" onclick="bulkAddKR()">
+          ${ic('plus','16px')} Add another Key Result
+        </button>
+      </div>
+      <div class="mf" style="flex-shrink:0;justify-content:space-between">
+        <div style="font-size:13px;color:var(--muted)">
+          <strong style="color:var(--ink)">${krs.length}</strong> KR${krs.length!==1?'s':''} ·
+          <strong style="color:var(--ink)">${krs.reduce((s,k)=>s+k.inits.length,0)}</strong> initiative${krs.reduce((s,k)=>s+k.inits.length,0)!==1?'s':''}
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn bg" onclick="bulkSkip()">Skip</button>
+          <button type="button" class="btn bp" onclick="bulkSave()" ${krs.some(k=>k.title&&k.target)?'':'disabled style="opacity:.5"'}>
+            ${ic('plus','14px')} Save All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* Bulk modal helpers — exposed on window for inline onclick */
+window.bulkAddKR=function(){
+  S.bulkKRs=[...S.bulkKRs,mkKR()];
+  reRenderBulk();
+};
+window.bulkRemoveKR=function(kid){
+  if(S.bulkKRs.length<=1){showToast('At least one KR slot is required');return;}
+  S.bulkKRs=S.bulkKRs.filter(k=>k._id!==kid);
+  reRenderBulk();
+};
+window.bulkAddInit=function(kid){
+  S.bulkKRs=S.bulkKRs.map(k=>k._id===kid?{...k,inits:[...k.inits,mkInit()]}:k);
+  reRenderBulk();
+};
+window.bulkRemoveInit=function(kid,iid){
+  S.bulkKRs=S.bulkKRs.map(k=>k._id===kid?{...k,inits:k.inits.filter(i=>i._id!==iid)}:k);
+  reRenderBulk();
+};
+window.bulkUpdate=function(kid,iid,field,val){
+  S.bulkKRs=S.bulkKRs.map(k=>{
+    if(k._id!==kid)return k;
+    if(!iid)return{...k,[field]:val};
+    return{...k,inits:k.inits.map(i=>i._id===iid?{...i,[field]:val}:i)};
+  });
+  // Update Save button state only — no full re-render to preserve focus
+  const btn=document.querySelector('#bulk-save-hint');
+  if(btn)btn.textContent=S.bulkKRs.reduce((s,k)=>s+k.inits.length,0)+' initiatives';
+};
+window.bulkSkip=function(){
+  S.bulkKRs=[];
+  setState({modal:null});
+};
+window.bulkSave=function(){
+  const objId=S.modal&&S.modal.newObjId;
+  if(!objId){showToast('No objective found — please try again');return;}
+  let saved=0,skipped=0;
+  const newKRs=[...S.data.keyResults];
+  const newInits=[...S.data.initiatives];
+  S.bulkKRs.forEach(kr=>{
+    if(!kr.title||!kr.target){skipped++;return;}
+    const krId=uid();
+    newKRs.push({
+      id:krId,objectiveId:objId,createdAt:Date.now(),
+      title:kr.title,target:Number(kr.target)||0,current:Number(kr.current)||0,
+      unit:kr.unit,owner:kr.owner,
+      periodFrom:kr.periodFrom?Number(kr.periodFrom):null,
+      periodTo:kr.periodTo?Number(kr.periodTo):null,
+      periodYear:kr.periodYear?Number(kr.periodYear):null,
+      targetDate:kr.targetDate||null,remarks:kr.remarks||''
+    });
+    saved++;
+    kr.inits.forEach(init=>{
+      if(!init.title||!init.target)return;
+      newInits.push({
+        id:uid(),keyResultId:krId,createdAt:Date.now(),
+        title:init.title,target:Number(init.target)||0,current:Number(init.current)||0,
+        unit:init.unit,owner:init.owner,
+        periodFrom:init.periodFrom?Number(init.periodFrom):null,
+        periodTo:init.periodTo?Number(init.periodTo):null,
+        periodYear:init.periodYear?Number(init.periodYear):null,
+        targetDate:init.targetDate||null,remarks:init.remarks||''
+      });
+      saved++;
+    });
+  });
+  persist(Object.assign({},S.data,{keyResults:newKRs,initiatives:newInits}));
+  S.bulkKRs=[];
+  setState({modal:null});
+  // Expand the new objective automatically
+  if(objId){const s=new Set(S.expObjs);s.add(objId);S.expObjs=s;}
+  showToast(saved+' item'+(saved!==1?'s':'')+' saved'+(skipped?' ('+skipped+' skipped — missing title or target)':''));
+};
+
+function reRenderBulk(){
+  const root=document.getElementById('mroot');
+  if(!root||!S.modal||S.modal.type!=='bulksetup')return;
+  root.innerHTML=renderBulkSetupModal();
+}
+
+function renderForm(){
+  const m=S.modal,e=m.entity||{},isEdit=m.mode==='edit',t=m.type;
+  const canEditTarget=!isEdit||can('edit_target');
+  let fields='';
+
+  if(t==='import'){return renderImportModal();}
+  if(t==='bulksetup'){return renderBulkSetupModal();}
+
+  if(t==='quick'){
+    const p2=pct(e._curVal??e.current,e.target);
+    const sv2=isActive(e)?autoStatus(p2,e.targetDate,e.createdAt):'not_started';
+    const s2=STS[sv2];
+    fields=`
+      <div style="padding:12px 14px;border-radius:8px;background:rgba(11,79,80,.05);border:1px solid var(--bdrs);margin-bottom:4px">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px">${esc(e.title)}</div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)">
+          <span class="mn">Target: <strong style="color:var(--ink2)">${e.target??0}${e.unit?' '+esc(e.unit):''}</strong></span>
+          ${perBadge(e.periodFrom,e.periodTo,e.periodYear)}
+        </div>
+      </div>
+      <label class="fl">
+        <div class="fll">Actual (current value) <span class="req">*</span></div>
+        <input class="fi mn" type="number" step="any" name="current" id="fc" autofocus
+          placeholder="Enter current value" value="${esc(e.current??0)}" style="font-size:18px;padding:12px;">
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)">Current stored value: <strong class="mn">${e.current??0}${e.unit?' '+esc(e.unit):''}</strong></div>
+      </label>
+      <div id="pprev" style="display:none" class="wprev"></div>
+      <div class="fl" style="margin-top:4px">
+        <div class="fll">Attach files <span style="font-size:11px;font-weight:400;color:var(--sub)">(optional · max 5 MB each)</span></div>
+        <div class="fzone" id="fzone">${ic('clip','18px')}<div style="margin-top:6px">Click to browse or drop files here</div></div>
+        <input type="file" id="flinput" multiple style="display:none">
+        <div id="flpreview" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div>
+      </div>`;
+    // store target in hidden field for preview
+    fields+=`<input type="hidden" name="target" value="${esc(e.target??0)}">`;
+    // existing attachments display
+    const existAtts=(S.data[m.entity._kind==='keyResult'?'keyResults':'initiatives'].find(x=>x.id===m.entity.id)||{}).attachments||[];
+    if(existAtts.length) fields+=`<div style="margin-top:8px"><div class="fll">Already attached</div><div class="attlist">${existAtts.map(a=>`<span class="att-chip">${ic('clip','11px')}<span title="${esc(a.name)}">${esc(a.name)}</span><span style="color:var(--sub);font-size:11px">${fmtSize(a.size)}</span></span>`).join('')}</div></div>`;
+    return `<div class="mbg">
+      <form class="mw" id="eform" data-stop style="max-width:500px">
+        <div class="mh">
+          <div><div class="ml">${e._kind==='keyResult'?'Key Result':'Initiative'}</div><div class="mt df">Update Progress</div></div>
+          <button type="button" class="ib" data-action="close-modal">${ic('x')}</button>
+        </div>
+        <div class="mb">${fields}</div>
+        <div class="mf">
+          <button type="button" class="btn bg" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn bora" style="gap:6px">${ic('zap','14px')}Save Progress</button>
+        </div>
+      </form>
+    </div>`;
+  }
+
+  if(t==='department'){
+    fields=`<label class="fl"><div class="fll">Department name <span class="req">*</span></div>
+      <input class="fi" name="name" autofocus placeholder="e.g. Operations" value="${esc(e.name||'')}"></label>`;
+
+  }else if(t==='objective'){
+    fields=`
+      <label class="fl"><div class="fll">Objective <span class="req">*</span></div>
+        <input class="fi" name="title" autofocus placeholder="e.g. Reduce production downtime" value="${esc(e.title||'')}"></label>
+      <label class="fl"><div class="fll">Description</div>
+        <textarea class="fi" name="description" rows="2" placeholder="What does success look like?">${esc(e.description||'')}</textarea></label>
+      ${periodDropdowns(e.periodFrom||'',e.periodTo||'',e.periodYear||CY)}
+      <label class="fl"><div class="fll">Owner</div>
+        <input class="fi" name="owner" placeholder="Person responsible" value="${esc(e.owner||'')}"></label>
+      <label class="fl"><div class="fll">Remarks</div>
+        <textarea class="fi" name="remarks" rows="2" placeholder="Notes, blockers…">${esc(e.remarks||'')}</textarea></label>
+      ${statusNote}`;
+
+  }else if(t==='keyResult'){
+    const tgtNote=isEdit&&!canEditTarget?`<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--sub)">${ic('lock','12px')} Target is locked after creation. Only Super Admin can edit.</div>`:'';
+    fields=`
+      <label class="fl"><div class="fll">Key Result <span class="req">*</span></div>
+        <input class="fi" name="title" autofocus placeholder="e.g. Cut unplanned downtime by 50%" value="${esc(e.title||'')}"></label>
+      <div class="r3">
+        <label class="fl"><div class="fll">Actual (current)</div>
+          <input class="fi mn" type="number" step="any" name="current" id="fc" placeholder="0" value="${esc(e.current??'')}"></label>
+        <label class="fl"><div class="fll">Target <span class="req">*</span>${!canEditTarget?` ${ic('lock','12px')}`:''}
+          </div>
+          <input class="fi mn" type="number" step="any" name="target" id="ft" placeholder="100" value="${esc(e.target??'')}" ${canEditTarget?'':'disabled'}></label>
+        <label class="fl"><div class="fll">Unit</div>
+          <input class="fi" name="unit" placeholder="hrs, %…" value="${esc(e.unit||'')}" ${canEditTarget?'':'disabled'}></label>
+      </div>
+      ${tgtNote}
+      <div id="pprev" style="display:none" class="wprev"></div>
+      ${periodDropdowns(e.periodFrom||'',e.periodTo||'',e.periodYear||CY)}
+      <div class="r2">
+        <label class="fl"><div class="fll">Owner</div>
+          <input class="fi" name="owner" placeholder="Person responsible" value="${esc(e.owner||'')}"></label>
+        <label class="fl"><div class="fll">Target date</div>
+          <input class="fi" type="date" name="targetDate" value="${esc(e.targetDate||'')}"></label>
+      </div>
+      <label class="fl"><div class="fll">Remarks</div>
+        <textarea class="fi" name="remarks" rows="2" placeholder="Notes, blockers…">${esc(e.remarks||'')}</textarea></label>
+      ${statusNote}`;
+
+  }else if(t==='initiative'){
+    const tgtNote=isEdit&&!canEditTarget?`<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--sub)">${ic('lock','12px')} Target is locked after creation. Only Super Admin can edit.</div>`:'';
+    fields=`
+      <label class="fl"><div class="fll">Initiative <span class="req">*</span></div>
+        <input class="fi" name="title" autofocus placeholder="e.g. Deploy predictive maintenance" value="${esc(e.title||'')}"></label>
+      <div class="r3">
+        <label class="fl"><div class="fll">Actual (current)</div>
+          <input class="fi mn" type="number" step="any" name="current" id="fc" placeholder="0" value="${esc(e.current??'')}"></label>
+        <label class="fl"><div class="fll">Target <span class="req">*</span>${!canEditTarget?` ${ic('lock','12px')}`:''}
+          </div>
+          <input class="fi mn" type="number" step="any" name="target" id="ft" placeholder="100" value="${esc(e.target??'')}" ${canEditTarget?'':'disabled'}></label>
+        <label class="fl"><div class="fll">Unit</div>
+          <input class="fi" name="unit" placeholder="hrs, %…" value="${esc(e.unit||'')}" ${canEditTarget?'':'disabled'}></label>
+      </div>
+      ${tgtNote}
+      <div id="pprev" style="display:none" class="wprev"></div>
+      ${periodDropdowns(e.periodFrom||'',e.periodTo||'',e.periodYear||CY)}
+      <div class="r2">
+        <label class="fl"><div class="fll">Owner</div>
+          <input class="fi" name="owner" placeholder="Person responsible" value="${esc(e.owner||'')}"></label>
+        <label class="fl"><div class="fll">Target date</div>
+          <input class="fi" type="date" name="targetDate" value="${esc(e.targetDate||'')}"></label>
+      </div>
+      <label class="fl"><div class="fll">Remarks</div>
+        <textarea class="fi" name="remarks" rows="2" placeholder="Notes, blockers…">${esc(e.remarks||'')}</textarea></label>
+      ${statusNote}`;
+
+  }else if(t==='user'){
+    const depts=S.data.departments;
+    const needsDept=e.role==='dept_head'||e.role==='dept_emp';
+    fields=`
+      <div class="r2">
+        <label class="fl"><div class="fll">Full name <span class="req">*</span></div>
+          <input class="fi" name="name" autofocus placeholder="e.g. Ibrahim Al-Rashid" value="${esc(e.name||'')}"></label>
+        <label class="fl"><div class="fll">Username <span class="req">*</span></div>
+          <input class="fi" name="username" placeholder="e.g. ibrahim" value="${esc(e.username||'')}"></label>
+      </div>
+      <label class="fl"><div class="fll">${isEdit?'New password':'Password'} ${isEdit?'(leave blank to keep current)':'<span class="req">*</span>'}</div>
+        <input class="fi" type="password" name="password" placeholder="${isEdit?'Leave blank to keep current':'Set a password'}" autocomplete="new-password"></label>
+      <div class="r2">
+        <label class="fl"><div class="fll">Role <span class="req">*</span></div>
+          <select class="fi" name="role" id="role-sel">
+            ${Object.entries(ROLES).map(([v,x])=>`<option value="${v}" ${(e.role||'dept_emp')===v?'selected':''}>${x.l}</option>`).join('')}
+          </select>
+        </label>
+        <div class="fl" id="dept-field" style="${needsDept?'':'display:none'}">
+          <div class="fll">Department</div>
+          <select class="fi" name="departmentId">
+            <option value="">— Select —</option>
+            ${depts.map(d=>`<option value="${d.id}" ${e.departmentId===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}
+          </select>
+        </div>
+      </div>`;
+  }
+
+  return`<div class="mbg">
+    <form class="mw" id="eform" data-stop>
+      <div class="mh">
+        <div><div class="ml">${isEdit?'Edit':'New'}</div><div class="mt df">${TLBL[t]}</div></div>
+        <button type="button" class="ib" data-action="close-modal">${ic('x')}</button>
+      </div>
+      <div class="mb">${fields}</div>
+      <div class="mf">
+        <button type="button" class="btn bg" data-action="close-modal">Cancel</button>
+        <button type="submit" class="btn bp">${isEdit?'Save changes':'Create'}</button>
+      </div>
+    </form>
+  </div>`;
+}
+
+function renderConfirm(){
+  const c=S.confirmDel;
+  return`<div class="mbg">
+    <div class="mw" data-stop style="max-width:440px;padding:24px;animation:si .25s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(192,57,43,.12);color:var(--dng);display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic('alrt','20px')}</div>
+        <div>
+          <div class="df" style="font-size:18px;font-weight:600;margin-bottom:4px">Delete ${esc(c.label)}?</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.5">This will also remove ${esc(c.scope)}. This cannot be undone.</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn bg" data-action="cancel-del">Cancel</button>
+        <button class="btn bdng" data-action="confirm-del">Delete</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN RENDER
+═══════════════════════════════════════════════ */
+let lastSig='';
+function modalSig(){
+  if(S.confirmDel)return'c:'+S.confirmDel.entity.id;
+  if(S.modal)return`f:${S.modal.type}:${S.modal.mode}:${S.modal.entity?.id||'new'}`;
+  return'';
+}
+
+function render(){
+  if(!S.currentUser){renderLogin();return;}
+  renderHeader();
+  const main=document.getElementById('main');
+  const bkBanner=renderBackupBanner();
+  let html='';
+  if(S.view==='dash') html=renderDash();
+  else if(S.view==='dept') html=renderDept();
+  else if(S.view==='users') html=renderUsersPage();
+  main.innerHTML=bkBanner+html+'<div class="ft">Status auto-calculated · Targets locked after creation (Super Admin only) · Data saved in browser · Backup: every Thursday 1pm</div>';
+
+  const sig=modalSig();
+  const root=document.getElementById('mroot');
+  if(sig!==lastSig){
+    if(S.confirmDel)root.innerHTML=renderConfirm();
+    else if(S.modal){
+      root.innerHTML=renderForm();
+      const form=document.getElementById('eform');
+      if(form){const af=form.querySelector('[autofocus]');if(af)setTimeout(()=>af.focus(),30);wireForm(form);}
+    }else root.innerHTML='';
+    lastSig=sig;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   FORM LISTENERS
+═══════════════════════════════════════════════ */
+function wireForm(form){
+  // Progress preview (KR + initiative)
+  const fc=form.querySelector('#fc'),ft=form.querySelector('#ft'),pp=form.querySelector('#pprev');
+  if(fc&&ft&&pp){
+    const upd=()=>{
+      const tv=Number(ft.value);
+      if(!tv||tv<=0){pp.style.display='none';return;}
+      const p2=pct(fc.value,ft.value),sv2=autoStatus(p2,null,null),s2=STS[sv2];
+      pp.innerHTML=`Progress: <strong>${p2}%</strong> &nbsp;·&nbsp; Auto-status: <span style="color:${s2.fg};font-weight:600">${s2.l}</span>`;
+      pp.style.display='block';
+    };
+    fc.addEventListener('input',upd);ft.addEventListener('input',upd);upd();
+  }
+  // File drop zone
+  const fzone=form.querySelector('#fzone');
+  const flinput=form.querySelector('#flinput');
+  const flpreview=form.querySelector('#flpreview');
+  if(fzone&&flinput&&flpreview){
+    fzone.addEventListener('click',()=>flinput.click());
+    fzone.addEventListener('dragover',e=>{e.preventDefault();fzone.classList.add('drag');});
+    fzone.addEventListener('dragleave',()=>fzone.classList.remove('drag'));
+    fzone.addEventListener('drop',e=>{
+      e.preventDefault();fzone.classList.remove('drag');
+      // merge dropped files with existing selection
+      const dt=new DataTransfer();
+      Array.from(flinput.files).forEach(f=>dt.items.add(f));
+      Array.from(e.dataTransfer.files).forEach(f=>dt.items.add(f));
+      flinput.files=dt.files;updateFPreview();
+    });
+    flinput.addEventListener('change',updateFPreview);
+    function updateFPreview(){
+      const files=Array.from(flinput.files);
+      flpreview.innerHTML=files.map(f=>{
+        const big=f.size>5*1024*1024;
+        return`<div class="fl-chip${big?' err':''}">${ic('clip','11px')}${esc(f.name)} <span>(${fmtSize(f.size)}${big?' ⚠ too large':''})</span></div>`;
+      }).join('');
+    }
+  }
+
+  // Period preview (all 3 types)
+  const pf=form.querySelector('[name="periodFrom"]');
+  const pt2=form.querySelector('[name="periodTo"]');
+  const py=form.querySelector('[name="periodYear"]');
+  const ppEl=form.querySelector('[id^="pp-"]');
+  if(pf&&pt2&&py&&ppEl){
+    const upd=()=>{const s=fmtPeriod(pf.value,pt2.value,py.value);ppEl.textContent=s?`Preview: ${s}`:''};
+    pf.addEventListener('change',upd);pt2.addEventListener('change',upd);py.addEventListener('change',upd);upd();
+  }
+  // Role → show/hide dept field (user form)
+  const roleSel=form.querySelector('#role-sel');
+  const deptFld=form.querySelector('#dept-field');
+  if(roleSel&&deptFld){
+    const upd=()=>{const r=roleSel.value;deptFld.style.display=(r==='dept_head'||r==='dept_emp')?'':'none';};
+    roleSel.addEventListener('change',upd);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   EVENT DELEGATION
+═══════════════════════════════════════════════ */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-action]');
+  if(!btn)return;
+  const action=btn.dataset.action,id=btn.dataset.id;
+  if(btn.dataset.stop!==undefined)e.stopPropagation();
+  doAction(action,id,btn);
+});
+document.addEventListener('submit',e=>{if(e.target.id==='eform'){e.preventDefault();submitForm(e.target).catch(err=>{console.error(err);showToast('Error saving — please try again');});}});
+document.addEventListener('click',e=>{
+  const d=document.getElementById('exp-drop');
+  if(d&&!d.classList.contains('hidden')&&!e.target.closest('#exp-wrap'))d.classList.add('hidden');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(S.confirmDel)setState({confirmDel:null});else if(S.modal)setState({modal:null});}
+});
+
+function doAction(action,id,btn){
+  const getR=(kind,i)=>S.data[kind].find(x=>x.id===i);
+  const getU=i=>S.users.find(u=>u.id===i);
+  switch(action){
+    case'go-dash':    setState({view:'dash',selDept:null});break;
+    case'go-users':   if(can('manage_users'))setState({view:'users',selDept:null});break;
+    case'logout':     S.currentUser=null;ls.set(SES_KEY,null);renderLogin();break;
+    case'back':       setState({view:S.view==='users'?'dash':'dash',selDept:null});break;
+    case'load-sample':loadSample();break;
+    case'export':         if(can('export'))exportJSON();break;
+    case'excel-all':      if(can('export'))exportExcel(null);break;
+    case'excel-dept':     if(can('export'))exportExcel(S.selDept);break;
+    case'pdf-all':        if(can('export'))exportPDF(null);break;
+    case'pdf-dept':       if(can('export'))exportPDF(S.selDept);break;
+    case'open-import':
+      setState({modal:{type:'import',mode:'create'}});
+      setTimeout(()=>initImportModal(),50);
+      break;
+    case'download-backup':downloadBackup();break;
+    case'dismiss-backup': dismissBackup();break;
+    case'toggle-exp':{
+      const d=document.getElementById('exp-drop');
+      if(d)d.classList.toggle('hidden');
+      break;}
+
+
+    case'add-dept':   if(can('add_dept')||S.currentUser.role==='super_admin')setState({modal:{type:'department',mode:'create'}});break;
+    case'edit-dept':  {if(S.currentUser.role!=='super_admin')break;setState({modal:{type:'department',mode:'edit',entity:getR('departments',id)}});break;}
+    case'del-dept':   {if(S.currentUser.role!=='super_admin')break;const d=getR('departments',id);setState({confirmDel:{kind:'departments',entity:d,label:d.name,scope:'all its objectives, key results, and initiatives'}});break;}
+    case'open-dept':  setState({view:'dept',selDept:id});window.scrollTo(0,0);break;
+
+    case'add-obj':    {const ctx={departmentId:S.selDept};if(can('add_obj',ctx))setState({modal:{type:'objective',mode:'create',parentId:S.selDept}});break;}
+    case'edit-obj':   {const o=getR('objectives',id);if(can('edit_obj',{departmentId:o.departmentId}))setState({modal:{type:'objective',mode:'edit',entity:o}});break;}
+    case'del-obj':    {const o=getR('objectives',id);if(!can('delete_obj',{departmentId:o.departmentId}))break;setState({confirmDel:{kind:'objectives',entity:o,label:o.title,scope:'all its key results and initiatives'}});break;}
+    case'tog-obj':    {const s=new Set(S.expObjs);s.has(id)?s.delete(id):s.add(id);setState({expObjs:s});break;}
+
+    case'add-kr':     {const o=getR('objectives',id);if(can('add_kr',{departmentId:o.departmentId}))setState({modal:{type:'keyResult',mode:'create',parentId:id}});break;}
+    case'quick-kr':   {const k=getR('keyResults',id);const dId=deptOfKR(k);if(can('edit_kr',{departmentId:dId}))setState({modal:{type:'quick',mode:'edit',entity:{...k,_kind:'keyResult'}}});break;}
+    case'edit-kr':    {const k=getR('keyResults',id);const dId=deptOfKR(k);if(can('edit_kr',{departmentId:dId}))setState({modal:{type:'keyResult',mode:'edit',entity:k}});break;}
+    case'del-kr':     {const k=getR('keyResults',id);const dId=deptOfKR(k);if(!can('delete_kr',{departmentId:dId}))break;
+      if(needsApproval()){requestApproval('delete','keyResults',k,null,true);break;}
+      setState({confirmDel:{kind:'keyResults',entity:k,label:k.title,scope:'all its initiatives'}});break;}
+    case'tog-kr':     {const s=new Set(S.expKRs);s.has(id)?s.delete(id):s.add(id);setState({expKRs:s});break;}
+
+    case'add-init':   {const k=getR('keyResults',id);const dId=deptOfKR(k);if(can('add_init',{departmentId:dId}))setState({modal:{type:'initiative',mode:'create',parentId:id}});break;}
+    case'quick-init': {const i=getR('initiatives',id);const dId=deptOfInit(i);if(can('edit_init',{departmentId:dId}))setState({modal:{type:'quick',mode:'edit',entity:{...i,_kind:'initiative'}}});break;}
+    case'edit-init':  {const i=getR('initiatives',id);const dId=deptOfInit(i);if(can('edit_init',{departmentId:dId}))setState({modal:{type:'initiative',mode:'edit',entity:i}});break;}
+    case'del-init':   {const i=getR('initiatives',id);const dId=deptOfInit(i);if(!can('delete_init',{departmentId:dId}))break;
+      if(needsApproval()){requestApproval('delete','initiatives',i,null,true);break;}
+      setState({confirmDel:{kind:'initiatives',entity:i,label:i.title,scope:'this initiative only'}});break;}
+
+    case'add-user':   if(can('manage_users'))setState({modal:{type:'user',mode:'create'}});break;
+    case'edit-user':  if(can('manage_users'))setState({modal:{type:'user',mode:'edit',entity:getU(id)}});break;
+    case'del-user':   {if(!can('manage_users'))break;const u=getU(id);setState({confirmDel:{kind:'_user',entity:u,label:u.name,scope:'this user account only'}});break;}
+
+    case'approve-req':{approveRequest(id);break;}
+    case'reject-req': {rejectRequest(id);break;}
+    case'del-attach':{
+      const kind2=btn?.dataset.kind,eid=btn?.dataset.eid,aid=btn?.dataset.aid;
+      if(!kind2||!eid||!aid)break;
+      const lst=[...S.data[kind2]];
+      const ix=lst.findIndex(x=>x.id===eid);
+      if(ix>=0){lst[ix]=Object.assign({},lst[ix],{attachments:(lst[ix].attachments||[]).filter(a=>a.id!==aid)});}
+      persist(Object.assign({},S.data,{[kind2]:lst}));
+      break;}
+    case'close-modal':setState({modal:null});break;
+    case'cancel-del': setState({confirmDel:null});break;
+    case'confirm-del':{
+      const c=S.confirmDel;if(!c)break;
+      if(c.kind==='_user'){delUser(c.entity.id);setState({confirmDel:null});}
+      else del(c.kind,c.entity.id);
+      break;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   FORM SUBMIT
+═══════════════════════════════════════════════ */
+async function submitForm(form){
+  const m=S.modal;if(!m)return;
+  const fd=new FormData(form);
+  const g=k=>(fd.get(k)??'').toString().trim();
+  const t=m.type;
+  const isEdit=m.mode==='edit';
+  const canEditTgt=!isEdit||can('edit_target');
+
+  if(t==='import'){return renderImportModal();}
+  if(t==='bulksetup'){return renderBulkSetupModal();}
+
+  if(t==='quick'){
+    const kind=m.entity._kind==='keyResult'?'keyResults':'initiatives';
+    const flinput=form.querySelector('#flinput');
+    const newFiles=flinput&&flinput.files.length?await readFilesAsync(flinput.files):[];
+    const entity=S.data[kind].find(x=>x.id===m.entity.id);
+    const existAtts=entity?.attachments||[];
+    const payload={current:Number(g('current'))||0,attachments:[...existAtts,...newFiles]};
+    if(needsApproval()){
+      requestApproval('quick_update',kind,entity,payload,false);
+      setState({modal:null});
+      return;
+    }
+    upsert(kind,payload,m.entity.id);
+    setState({modal:null});
+    return;
+  }
+
+  if(t==='user'){
+    if(!g('name')||!g('username'))return;
+    const pw=g('password');
+    const payload={name:g('name'),username:g('username'),role:g('role'),departmentId:g('departmentId')||null};
+    if(pw)payload.password=pw;
+    else if(!isEdit)return; // password required for new user
+    // check username uniqueness
+    const existing=S.users.find(u=>u.username.toLowerCase()===payload.username.toLowerCase()&&u.id!==m.entity?.id);
+    if(existing){alert('Username already taken.');return;}
+    upsertUser(payload,m.entity?.id);
+    setState({modal:null});
+    return;
+  }
+
+  let payload;
+  if(t==='department'){
+    if(!g('name'))return;
+    payload={name:g('name')};
+
+  }else if(t==='objective'){
+    if(!g('title'))return;
+    payload={title:g('title'),description:g('description'),owner:g('owner'),
+      periodFrom:g('periodFrom')?Number(g('periodFrom')):null,
+      periodTo:g('periodTo')?Number(g('periodTo')):null,
+      periodYear:g('periodYear')?Number(g('periodYear')):null,
+      remarks:g('remarks')};
+
+  }else{
+    if(!g('title'))return;
+    payload={title:g('title'),owner:g('owner'),targetDate:g('targetDate')||null,remarks:g('remarks'),
+      periodFrom:g('periodFrom')?Number(g('periodFrom')):null,
+      periodTo:g('periodTo')?Number(g('periodTo')):null,
+      periodYear:g('periodYear')?Number(g('periodYear')):null,
+      current:Number(g('current'))||0};
+    if(canEditTgt){payload.target=Number(g('target'))||0;payload.unit=g('unit');}
+  }
+
+  if(m.mode==='create'&&m.parentId){
+    if(t==='objective')  payload.departmentId=m.parentId;
+    if(t==='keyResult')  payload.objectiveId=m.parentId;
+    if(t==='initiative') payload.keyResultId=m.parentId;
+  }
+
+  const km={department:'departments',objective:'objectives',keyResult:'keyResults',initiative:'initiatives'};
+  // Dept employees: route edits through approval (not creates)
+  if(needsApproval()&&m.mode==='edit'&&(t==='keyResult'||t==='initiative')){
+    const entity=S.data[km[t]].find(x=>x.id===m.entity.id);
+    requestApproval('edit',km[t],entity,payload,false);
+    setState({modal:null});
+    return;
+  }
+  // For new objectives: save first, then open bulk KR setup
+  if(t==='objective'&&m.mode==='create'){
+    const newObjId=uid();
+    const list=[...S.data.objectives,{id:newObjId,createdAt:Date.now(),...payload}];
+    persist(Object.assign({},S.data,{objectives:list}));
+    S.bulkKRs=[mkKR()];
+    setState({modal:{type:'bulksetup',mode:'create',newObjId,objTitle:payload.title}});
+    return;
+  }
+  upsert(km[t],payload,m.entity?.id);
+  setState({modal:null});
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+(function init(){
+  S.users=initUsers();
+  const saved=ls.get(OKR_KEY);
+  if(saved){
+    S.data={
+      departments:saved.departments||[],objectives:saved.objectives||[],
+      keyResults:saved.keyResults||[],initiatives:saved.initiatives||[],
+      pendingApprovals:saved.pendingApprovals||[]
+    };
+  }
+  const sesId=ls.get(SES_KEY);
+  if(sesId){const u=S.users.find(x=>x.id===sesId);if(u)S.currentUser=u;}
+  if(S.currentUser)showApp();
+  else renderLogin();
+  setTimeout(checkWeeklyBackup,5000);// start backup check after 5s
+})();
+})();
+</script>
+</body>
+</html>
